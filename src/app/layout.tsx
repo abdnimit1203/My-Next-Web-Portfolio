@@ -52,7 +52,7 @@ const personJsonLd = {
   alternateName: "Abd Nimit",
   url: siteConfig.url,
   image: `${siteConfig.url}${siteConfig.ogImage}`,
-  jobTitle: "Front-end Web Developer",
+  jobTitle: "Full-Stack Web Developer",
   description: siteConfig.description,
   sameAs: [
     "https://www.linkedin.com/in/abdullah-ibne-ali",

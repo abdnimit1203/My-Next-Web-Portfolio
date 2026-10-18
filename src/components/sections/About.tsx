@@ -10,6 +10,7 @@ const EXPERIENCES = [
     period: "June 2026 — Present",
     type: "Full-Time",
     location: "Dhaka, Bangladesh",
+    url: "https://classytic.com",
     highlight: true,
   },
   {

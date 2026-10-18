@@ -58,10 +58,11 @@ export function DevCursor() {
           translateX: "-50%",
           translateY: "-50%",
         }}
+        initial={{ backgroundColor: "rgba(6, 182, 212, 0)" }}
         animate={{
           scale: isHovered ? 1.35 : 1,
           borderColor: isHovered ? "rgba(6, 182, 212, 0.8)" : "rgba(255, 255, 255, 0.25)",
-          backgroundColor: isHovered ? "rgba(6, 182, 212, 0.08)" : "transparent",
+          backgroundColor: isHovered ? "rgba(6, 182, 212, 0.08)" : "rgba(6, 182, 212, 0)",
         }}
         transition={{ duration: 0.15 }}
         className="h-6 w-6 rounded-full border border-white/25 shadow-sm"

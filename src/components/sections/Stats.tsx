@@ -6,8 +6,8 @@ import { FiCalendar, FiCode, FiLayers, FiTarget } from "react-icons/fi";
 // Edit these numbers directly — intentionally not dashboard-managed (see plan).
 const STATS = [
   { icon: FiCalendar, value: "2+", label: "Years Experience" },
-  { icon: FiCode, value: "3+", label: "Projects Completed" },
-  { icon: FiLayers, value: "13+", label: "Tech Skills" },
+  { icon: FiCode, value: "15+", label: "Projects Completed" },
+  { icon: FiLayers, value: "20+", label: "Tech Skills" },
   { icon: FiTarget, value: "MERN", label: "Stack Focused" },
 ];
 

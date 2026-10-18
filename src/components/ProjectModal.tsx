@@ -2,9 +2,29 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiX, FiGithub, FiExternalLink, FiKey, FiMail, FiLayers } from "react-icons/fi";
+import { FiX, FiGithub, FiExternalLink, FiKey, FiMail, FiLayers, FiPlay } from "react-icons/fi";
 import type { Project } from "@/lib/types";
 import { setModalOpen } from "@/lib/modalBus";
+
+function getYouTubeEmbedUrl(url?: string): string | null {
+  if (!url) return null;
+  const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/|youtube\.com\/shorts\/)([^"&?\/\s]{11})/;
+  const match = url.match(regExp);
+  if (match && match[1]) {
+    return `https://www.youtube.com/embed/${match[1]}?autoplay=1&rel=0`;
+  }
+  return null;
+}
+
+function getYouTubeThumbnail(url?: string): string | null {
+  if (!url) return null;
+  const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/|youtube\.com\/shorts\/)([^"&?\/\s]{11})/;
+  const match = url.match(regExp);
+  if (match && match[1]) {
+    return `https://img.youtube.com/vi/${match[1]}/mqdefault.jpg`;
+  }
+  return null;
+}
 
 export function ProjectModal({
   project,
@@ -13,7 +33,16 @@ export function ProjectModal({
   project: Project | null;
   onClose: () => void;
 }) {
-  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [activeMedia, setActiveMedia] = useState<"video" | number>("video");
+
+  // Reset active media when project changes (defaults to video if available, else first image)
+  useEffect(() => {
+    if (project?.videoUrl) {
+      setActiveMedia("video");
+    } else {
+      setActiveMedia(0);
+    }
+  }, [project]);
 
   // Lock body scroll when open, and tell the nav to drop its sticky/fixed
   // positioning for the duration — toggling `overflow: hidden` on body
@@ -38,7 +67,9 @@ export function ProjectModal({
   if (!project) return null;
 
   const images = project.images && project.images.length > 0 ? project.images : [];
-  const currentImage = images[selectedImageIndex] || "";
+  const currentImageIndex = typeof activeMedia === "number" ? activeMedia : 0;
+  const currentImage = images[currentImageIndex] || "";
+  const isVideoActive = activeMedia === "video" && Boolean(project.videoUrl);
 
   return (
     <AnimatePresence>
@@ -52,10 +83,10 @@ export function ProjectModal({
 
         {/* Modal Window Container */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
+          initial={{ opacity: 0, scale: 0.96, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          transition={{ type: "spring", duration: 0.4 }}
+          exit={{ opacity: 0, scale: 0.96, y: 12 }}
+          transition={{ duration: 0.15, ease: "easeOut" }}
           className="glass-card relative z-10 w-full max-w-4xl rounded-2xl sm:rounded-3xl border border-white/20 bg-slate-950 p-4 sm:p-8 shadow-2xl shadow-purple-950/60 my-auto"
         >
           {/* Top Close Bar for Mobile & Desktop */}
@@ -75,37 +106,93 @@ export function ProjectModal({
           </div>
 
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-            {/* Left side: Main Image Preview with Hover Scroll + Gallery Thumbnails */}
+            {/* Left side: Video / Main Image Preview + Gallery Thumbnails */}
             <div className="lg:col-span-7 flex flex-col gap-3">
-              {/* Screen Preview Container */}
-              <div className="screen-scroll-container aspect-video w-full rounded-xl sm:rounded-2xl border border-white/15 bg-slate-900 shadow-inner overflow-hidden cursor-pointer group relative">
-                {currentImage ? (
-                  /* eslint-disable-next-html-element-suppress */
-                  <img
-                    src={currentImage}
-                    alt={project.title}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-top transition-all duration-75"
-                  />
-                ) : (
-                  <div className="flex h-full items-center justify-center text-slate-500 text-xs sm:text-sm">
-                    No preview image available
-                  </div>
-                )}
-                <div className="absolute bottom-2 left-2 rounded-md bg-slate-950/85 px-2 py-0.5 text-[0.6rem] sm:text-[0.65rem] font-medium text-cyan-400 backdrop-blur-md">
-                  Hover / Tap image to view full page
+              {/* Media Preview Container */}
+              {isVideoActive ? (
+                <div className="relative aspect-video w-full rounded-xl sm:rounded-2xl border border-red-500/30 bg-black shadow-2xl overflow-hidden">
+                  {getYouTubeEmbedUrl(project.videoUrl) ? (
+                    <iframe
+                      src={getYouTubeEmbedUrl(project.videoUrl)!}
+                      title={`${project.title} Video Demo`}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="h-full w-full border-0"
+                    />
+                  ) : (
+                    <video
+                      src={project.videoUrl}
+                      controls
+                      autoPlay
+                      className="h-full w-full object-cover"
+                    />
+                  )}
                 </div>
-              </div>
+              ) : (
+                <div className="screen-scroll-container aspect-video w-full rounded-xl sm:rounded-2xl border border-white/15 bg-slate-900 shadow-inner overflow-hidden cursor-pointer group relative">
+                  {currentImage ? (
+                    /* eslint-disable-next-html-element-suppress */
+                    <img
+                      src={currentImage}
+                      alt={project.title}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  ) : (
+                    <div className="flex h-full items-center justify-center text-slate-500 text-xs sm:text-sm">
+                      No preview image available
+                    </div>
+                  )}
+                  <div className="absolute bottom-2 left-2 rounded-md bg-slate-950/85 px-2 py-0.5 text-[0.6rem] sm:text-[0.65rem] font-medium text-cyan-400 backdrop-blur-md">
+                    Hover / Tap image to view full page
+                  </div>
+                </div>
+              )}
 
-              {/* Gallery Thumbnails */}
-              {images.length > 1 && (
+              {/* Gallery Thumbnails (Video thumbnail placed FIRST before images) */}
+              {(project.videoUrl || images.length > 1) && (
                 <div className="flex items-center gap-2 sm:gap-3 overflow-x-auto pb-1 scrollbar-none">
+                  {/* First Item: Video Demo Thumbnail if available */}
+                  {project.videoUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setActiveMedia("video")}
+                      className={`relative aspect-video w-16 sm:w-20 shrink-0 overflow-hidden rounded-lg sm:rounded-xl border-2 transition duration-150 group/thumb ${
+                        isVideoActive
+                          ? "border-red-500 ring-2 ring-red-500/50 scale-105"
+                          : "border-white/10 opacity-70 hover:opacity-100"
+                      }`}
+                      title="Play Video Demo"
+                    >
+                      {getYouTubeThumbnail(project.videoUrl) ? (
+                        /* eslint-disable-next-html-element-suppress */
+                        <img
+                          src={getYouTubeThumbnail(project.videoUrl)!}
+                          alt="Video Thumbnail"
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <div className="h-full w-full bg-slate-900 flex items-center justify-center" />
+                      )}
+                      <div className="absolute inset-0 flex items-center justify-center bg-black/40 group-hover/thumb:bg-black/20 transition">
+                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-red-600 text-white shadow-md">
+                          <FiPlay className="text-xs fill-white ml-0.5" />
+                        </div>
+                      </div>
+                      <span className="absolute bottom-0 inset-x-0 text-center font-mono text-[0.55rem] font-bold text-white bg-red-950/85 py-0.5">
+                        VIDEO
+                      </span>
+                    </button>
+                  )}
+
+                  {/* Image Thumbnails */}
                   {images.map((img, idx) => (
                     <button
+                      type="button"
                       key={idx}
-                      onClick={() => setSelectedImageIndex(idx)}
-                      className={`relative aspect-video w-16 sm:w-20 shrink-0 overflow-hidden rounded-lg sm:rounded-xl border-2 transition duration-200 ${
-                        selectedImageIndex === idx
+                      onClick={() => setActiveMedia(idx)}
+                      className={`relative aspect-video w-16 sm:w-20 shrink-0 overflow-hidden rounded-lg sm:rounded-xl border-2 transition duration-150 ${
+                        !isVideoActive && currentImageIndex === idx
                           ? "border-purple-500 ring-2 ring-purple-500/50 scale-105"
                           : "border-white/10 opacity-60 hover:opacity-100"
                       }`}

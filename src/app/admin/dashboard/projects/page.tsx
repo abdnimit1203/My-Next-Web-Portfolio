@@ -10,6 +10,7 @@ export default function ProjectsPanel() {
       fields={[
         { name: "title", label: "Title", type: "text" },
         { name: "description", label: "Description", type: "textarea" },
+        { name: "videoUrl", label: "YouTube / Demo Video URL (optional, displays first in gallery)", type: "text" },
         { name: "images", label: "Image URLs (comma-separated)", type: "list" },
         { name: "techIcons", label: "Technologies / Tech Stack Icons", type: "tech-select" },
         { name: "githubUrl", label: "GitHub URL", type: "text" },
