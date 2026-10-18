@@ -22,6 +22,6 @@ export const siteConfig = {
     "Node.js",
     "portfolio",
   ],
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://abdullah-ibne-ali.netlify.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://abdullah-ibne-ali.vercel.app",
   ogImage: "/og-image.png",
 };

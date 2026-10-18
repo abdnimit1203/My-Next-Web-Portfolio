@@ -24,10 +24,28 @@ export const metadata: Metadata = {
   keywords: siteConfig.keywords,
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
-  robots: { index: true, follow: true },
-  alternates: { canonical: siteConfig.url },
+  category: "technology",
+  classification: "Portfolio",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  alternates: { canonical: "/" },
+  icons: {
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
+  },
   openGraph: {
     type: "website",
+    locale: "en_US",
     url: siteConfig.url,
     title: siteConfig.title,
     description: siteConfig.description,
@@ -45,19 +63,43 @@ export const metadata: Metadata = {
   },
 };
 
-const personJsonLd = {
+const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: siteConfig.name,
-  alternateName: "Abd Nimit",
-  url: siteConfig.url,
-  image: `${siteConfig.url}${siteConfig.ogImage}`,
-  jobTitle: "Full-Stack Web Developer",
-  description: siteConfig.description,
-  sameAs: [
-    "https://www.linkedin.com/in/abdullah-ibne-ali",
-    "https://github.com/abdnimit1203",
-    "https://www.facebook.com/abd.nimit",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteConfig.url}/#website`,
+      url: siteConfig.url,
+      name: "Abdullah Ibne Ali (Abd Nimit) Portfolio",
+      description: siteConfig.description,
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteConfig.url}/#person`,
+      name: siteConfig.name,
+      alternateName: ["Abd Nimit", "Abdullah Ibne Ali"],
+      url: siteConfig.url,
+      image: `${siteConfig.url}/hero-photo.jpg`,
+      jobTitle: "Full-Stack Web Developer",
+      description: siteConfig.description,
+      knowsAbout: [
+        "React",
+        "Next.js",
+        "Node.js",
+        "TypeScript",
+        "JavaScript",
+        "MongoDB",
+        "Express",
+        "Web Development",
+        "Full-Stack Development",
+      ],
+      sameAs: [
+        "https://www.linkedin.com/in/abdullah-ibne-ali",
+        "https://github.com/abdnimit1203",
+        "https://www.facebook.com/abd.nimit",
+      ],
+    },
   ],
 };
 
@@ -76,7 +118,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-background text-foreground" suppressHydrationWarning>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <DevCursor />
         {children}
