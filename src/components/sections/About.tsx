@@ -24,9 +24,9 @@ const CREDENTIALS: { icon: IconType; title: string; org: string; note: string; s
   },
   {
     icon: FiCpu,
-    title: "Advanced AI Skills Training (Batch 2)",
+    title: "AI Skills Training (Batch 2)",
     org: "Department of Youth Development (DYD), Ministry of Youth & Sports, Govt. of Bangladesh",
-    note: "One of 25 selected from Gazipur district (1,600 nationwide) out of 50,000+ exam candidates. Project: Skill Development of Youth with IT Knowledge through Artificial Intelligence (AI) Technology",
+    note: "One of 25 trainees selected from Gazipur district (1,600 nationwide, 25 per district). Project: Skills Development of IT-Knowledgeable Youth through Artificial Intelligence (AI) Technology",
     status: "In progress",
     url: "",
   },
