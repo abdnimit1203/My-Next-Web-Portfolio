@@ -1,12 +1,41 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FiBriefcase, FiCalendar, FiMapPin, FiAward } from "react-icons/fi";
+import { FiBriefcase, FiCalendar, FiMapPin, FiAward, FiExternalLink, FiCpu, FiCode } from "react-icons/fi";
+import type { IconType } from "react-icons";
+
+// Paste a certificate link into `url` and a "View certificate" link appears.
+const CREDENTIALS: { icon: IconType; title: string; org: string; note: string; status: string; url: string }[] = [
+  {
+    icon: FiCode,
+    title: "Complete Web Development Course",
+    org: "Programming Hero",
+    note: "MERN stack: React, Node.js, Express, MongoDB",
+    status: "Completed Dec 2023",
+    url: "",
+  },
+  {
+    icon: FiAward,
+    title: "Black Belt Award",
+    org: "Programming Hero",
+    note: "Given to top students who complete an extra advanced task",
+    status: "Awarded",
+    url: "",
+  },
+  {
+    icon: FiCpu,
+    title: "AI Skills Training",
+    org: "Department of Youth Development (DYD), Ministry of Youth & Sports, Govt. of Bangladesh",
+    note: "Skill Development of Youth with IT Knowledge through Artificial Intelligence (AI) Technology",
+    status: "In progress",
+    url: "",
+  },
+];
 
 const EXPERIENCES = [
   {
     company: "Classytic",
-    role: "Product Development Specialist",
+    role: "Full-Stack Developer & Business Development",
     period: "June 2026 — Present",
     type: "Full-Time",
     location: "Dhaka, Bangladesh",
@@ -59,8 +88,12 @@ export function About() {
             As a <span className="font-bold text-purple-400">Full-Stack Web Developer</span>, I specialize in building responsive web applications with <span className="font-bold text-cyan-400">React.js</span>, <span className="font-bold text-cyan-400">Next.js 16</span>, <span className="font-bold text-purple-300">Node.js</span>, and <span className="font-bold text-purple-300">MongoDB</span>.
           </motion.p>
           <motion.p whileHover={{ x: 4 }} className="cursor-default rounded-xl p-3 transition hover:bg-white/5 leading-relaxed text-sm">
+            I work <span className="font-bold text-cyan-400">AI-first</span>: I use AI coding tools to move fast, and I review, test and take ownership of every line I ship.
+          </motion.p>
+          <motion.p whileHover={{ x: 4 }} className="cursor-default rounded-xl p-3 transition hover:bg-white/5 leading-relaxed text-sm">
             Traveling and exploring new technologies give me a fresh outlook on problem-solving — bringing creativity, detail, and dedication to every project I build.
           </motion.p>
+
         </motion.div>
 
         {/* Work Experience Timeline */}
@@ -128,6 +161,45 @@ export function About() {
           </div>
         </motion.div>
       </div>
+
+      {/* Certifications & Training: highlighted band, not a nav section */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="mt-10 rounded-3xl bg-gradient-to-r from-purple-500/50 via-blue-500/40 to-cyan-400/50 p-px shadow-[0_0_30px_rgba(168,85,247,0.15)]"
+      >
+        <div className="rounded-3xl bg-slate-950/95 p-5 sm:p-6">
+          <p className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-purple-300">
+            <FiAward className="text-purple-400" /> Certifications & Training
+          </p>
+          <div className="grid gap-3 md:grid-cols-3">
+            {CREDENTIALS.map((c) => (
+              <div key={c.title} className="flex gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-purple-500/40 hover:bg-white/[0.06]">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-600/30 text-purple-300">
+                  <c.icon />
+                </div>
+                <div className="min-w-0 text-sm leading-snug">
+                  <p className="font-semibold text-white">{c.title}</p>
+                  <p className="mt-0.5 text-xs text-cyan-300">{c.org}</p>
+                  <p className="mt-1 text-xs text-slate-400">{c.note}</p>
+                  <div className="mt-2 flex flex-wrap items-center gap-2 text-[0.68rem]">
+                    <span className={`rounded-md border px-1.5 py-0.5 font-semibold ${c.status === "In progress" ? "border-amber-400/30 bg-amber-950/40 text-amber-300" : "border-emerald-400/30 bg-emerald-950/40 text-emerald-300"}`}>
+                      {c.status}
+                    </span>
+                    {c.url && (
+                      <a href={c.url} target="_blank" rel="noreferrer" className="flex items-center gap-1 font-semibold text-purple-300 hover:text-white hover:underline">
+                        View certificate <FiExternalLink />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </motion.div>
     </section>
   );
 }

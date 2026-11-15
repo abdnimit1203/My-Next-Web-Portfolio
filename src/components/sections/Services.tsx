@@ -73,7 +73,7 @@ const SERVICES = [
     features: [
       "Query Optimization & Caching",
       "Third-Party Service Sync",
-      "Lighthouse 95+ Core Web Vitals",
+      "Core Web Vitals Optimisation",
     ],
     skills: ["REST APIs", "Node.js", "MongoDB Atlas", "Next.js 16"],
     accentGlow: "group-hover:border-fuchsia-400/50",
@@ -82,7 +82,7 @@ const SERVICES = [
 ];
 
 export function Services() {
-  const linkedinUrl = "https://www.linkedin.com/in/abdullah-ibne-ali";
+  const whatsappUrl = "https://wa.me/8801761609974?text=" + encodeURIComponent("Hi Abdullah, I saw your portfolio and I'd like to discuss a project.");
   const classyticUrl = "https://classytic.com";
 
   return (
@@ -182,12 +182,12 @@ export function Services() {
 
           {/* Standout CTA Button */}
           <a
-            href={linkedinUrl}
+            href={whatsappUrl}
             target="_blank"
             rel="noreferrer"
             className="group relative flex items-center gap-2.5 rounded-2xl border border-purple-400/50 bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 px-6 py-3.5 text-xs sm:text-sm font-semibold text-white shadow-[0_0_30px_rgba(168,85,247,0.45)] hover:shadow-[0_0_40px_rgba(168,85,247,0.75)] hover:border-purple-300 transition duration-300 shrink-0 self-stretch sm:self-auto justify-center"
           >
-            <span>Get Service via LinkedIn</span>
+            <span>Discuss Your Project on WhatsApp</span>
             <FiArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
           </a>
         </div>
@@ -257,10 +257,6 @@ export function Services() {
               <div className="relative z-10 mt-6 pt-4 border-t border-white/10">
                 <div className="mb-2 flex items-center justify-between text-[0.62rem] font-mono text-slate-400 uppercase tracking-wider">
                   <span>Tech Stack</span>
-                  <span className="text-cyan-400/90 font-bold group-hover:translate-x-0.5 transition flex items-center gap-1">
-                    <span className="h-1 w-1 rounded-full bg-cyan-400 animate-ping" />
-                    READY
-                  </span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {service.skills.map((skill) => (

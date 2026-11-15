@@ -17,8 +17,6 @@ export function Hero({ hero, socials }: { hero: HeroContent | null; socials: Soc
     ? hero.typewriterRoles
     : ["Full Stack Developer @ Classytic", "MERN Stack Specialist", "Next.js & React Engineer"];
 
-  const linkedinUrl = "https://www.linkedin.com/in/abdullah-ibne-ali";
-
   const stagger = {
     hidden: {},
     show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
@@ -38,7 +36,7 @@ export function Hero({ hero, socials }: { hero: HeroContent | null; socials: Soc
         {/* Classytic Work Badge */}
         <motion.div variants={fadeUp} className="mb-4 inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-950/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-purple-300 backdrop-blur-md">
           <FiBriefcase className="text-purple-400" />
-          <span>Full-Stack Dev @ <strong className="text-white font-bold underline decoration-purple-400">Classytic</strong></span>
+          <span>Full-Stack Dev & Business Development @ <strong className="text-white font-bold underline decoration-purple-400">Classytic</strong></span>
         </motion.div>
 
         {/* Reference Headline styling */}
@@ -66,12 +64,10 @@ export function Hero({ hero, socials }: { hero: HeroContent | null; socials: Soc
           <motion.a
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            href={linkedinUrl}
-            target="_blank"
-            rel="noreferrer"
+            href="#contact"
             className="glass-button-primary flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-white shadow-xl shadow-purple-900/30"
           >
-            <span>Hire Me on LinkedIn</span>
+            <span>Start a Project</span>
             <FiArrowRight className="text-lg" />
           </motion.a>
 

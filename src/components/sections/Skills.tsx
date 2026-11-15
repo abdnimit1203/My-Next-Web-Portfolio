@@ -28,7 +28,7 @@ export function Skills({ skills }: { skills: Skill[] }) {
 
   return (
     <section id="skills" className="relative mx-auto max-w-6xl px-6 py-20 overflow-hidden">
-      <SectionHeading eyebrow="Learn about my" title="Skills & Tech Stack" />
+      <SectionHeading eyebrow="What I work with" title="Skills & Tech Stack" />
 
       {/* Restored Infinite Scrolling Marquee Banner from Old Portfolio (Clean, Box-Free, Edge Fade) */}
       <div className="mt-12 overflow-hidden py-8 relative">

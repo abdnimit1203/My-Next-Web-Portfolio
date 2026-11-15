@@ -49,7 +49,7 @@ export function HeroPhoto() {
         className="glass-card absolute bottom-2 right-0 sm:right-1 z-20 flex items-center gap-3 rounded-2xl border border-white/15 bg-slate-950/85 px-4 py-3 shadow-2xl backdrop-blur-xl"
       >
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-lg font-bold text-white shadow-md">
-          3+
+          2+
         </div>
         <div className="text-left">
           <p className="text-xs font-bold text-white uppercase tracking-wider">Years of</p>

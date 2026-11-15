@@ -93,6 +93,18 @@ body {
   object-position: bottom center;
 }
 
+/* Project modal screenshots: scroll at a fixed, readable speed (set in JS
+   from the image height), and glide back to the top quickly on mouse-out. */
+.shot-scroll img.shot-tall {
+  transform: translateY(0);
+  transition: transform 1s ease-out;
+  will-change: transform;
+}
+.shot-scroll:hover img.shot-tall {
+  transform: translateY(var(--shot-d, 0px));
+  transition: transform var(--shot-t, 10s) linear;
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
