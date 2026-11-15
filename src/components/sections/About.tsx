@@ -26,7 +26,7 @@ const CREDENTIALS: { icon: IconType; title: string; org: string; note: string; s
     icon: FiCpu,
     title: "AI Skills Training",
     org: "Department of Youth Development (DYD), Ministry of Youth & Sports, Govt. of Bangladesh",
-    note: "Skill Development of Youth with IT Knowledge through Artificial Intelligence (AI) Technology",
+    note: "Selected through a nationwide written exam (50,000+ candidates) from Gazipur district. Project: Skill Development of Youth with IT Knowledge through Artificial Intelligence (AI) Technology",
     status: "In progress",
     url: "",
   },
@@ -122,11 +122,10 @@ export function About() {
               <div key={idx} className="relative pl-10 group">
                 {/* Timeline Bullet Dot - Centered on 18px vertical axis */}
                 <div
-                  className={`absolute left-[18px] top-6 -translate-x-1/2 -translate-y-1/2 h-4 w-4 rounded-full border-2 transition-all duration-300 ${
-                    exp.highlight
+                  className={`absolute left-[18px] top-6 -translate-x-1/2 -translate-y-1/2 h-4 w-4 rounded-full border-2 transition-all duration-300 ${exp.highlight
                       ? "border-purple-400 bg-purple-500 ring-4 ring-purple-500/30"
                       : "border-white/40 bg-slate-900 group-hover:border-purple-400"
-                  }`}
+                    }`}
                 />
 
                 <div className="rounded-2xl border border-white/10 bg-slate-950/60 p-4 transition-all duration-200 group-hover:border-purple-500/40 group-hover:bg-slate-900/80">
