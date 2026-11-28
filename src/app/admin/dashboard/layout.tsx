@@ -90,7 +90,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
               <div className="flex items-center gap-3 pt-1">
                 <div className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-purple-500 shadow-md shrink-0">
-                  <Image src="/abdullah-ibne-ali-full-stack-developer.jpg" alt="Admin" fill className="object-cover" />
+                  <Image src="/abdullah-ibne-ali-full-stack-developer.png" alt="Admin" fill className="object-cover" />
                 </div>
                 <div>
                   <h2 className="font-bold text-xs text-white flex items-center gap-1.5">
