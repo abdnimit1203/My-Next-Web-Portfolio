@@ -17,7 +17,7 @@ function getYouTubeEmbedUrl(url?: string): string | null {
   return null;
 }
 
-export function getYouTubeThumbnail(url?: string): string | null {
+function getYouTubeThumbnail(url?: string): string | null {
   if (!url) return null;
   const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/|youtube\.com\/shorts\/)([^"&?\/\s]{11})/;
   const match = url.match(regExp);
