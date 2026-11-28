@@ -17,7 +17,7 @@ function getYouTubeEmbedUrl(url?: string): string | null {
   return null;
 }
 
-function getYouTubeThumbnail(url?: string): string | null {
+export function getYouTubeThumbnail(url?: string): string | null {
   if (!url) return null;
   const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/|youtube\.com\/shorts\/)([^"&?\/\s]{11})/;
   const match = url.match(regExp);
@@ -237,12 +237,13 @@ export function ProjectModal({
   const [activeMedia, setActiveMedia] = useState<"video" | number>("video");
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
 
-  // Reset active media when project changes (defaults to video if available, else first image)
+  // Reset active media when project changes: first picture first; the video stays one tap away
+  // (first thumbnail). Only a project with no pictures opens straight on the video.
   useEffect(() => {
-    if (project?.videoUrl) {
-      setActiveMedia("video");
-    } else {
+    if (project?.images?.length || !project?.videoUrl) {
       setActiveMedia(0);
+    } else {
+      setActiveMedia("video");
     }
     setViewerIndex(null);
   }, [project]);

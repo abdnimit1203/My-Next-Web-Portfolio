@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FiGithub, FiExternalLink, FiMaximize2, FiKey, FiStar, FiPlay } from "react-icons/fi";
 import type { Project } from "@/lib/types";
 import { SectionHeading } from "./About";
-import { ProjectModal } from "../ProjectModal";
+import { ProjectModal, getYouTubeThumbnail } from "../ProjectModal";
 
 export function Projects({ projects }: { projects: Project[] }) {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -63,7 +63,8 @@ export function Projects({ projects }: { projects: Project[] }) {
       <motion.div layout className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {visibleProjects.map((project, i) => {
-            const mainImage = project.images && project.images[0] ? project.images[0] : "";
+            // no pictures yet → the video thumbnail instead of an empty box
+            const mainImage = project.images?.[0] || getYouTubeThumbnail(project.videoUrl)?.replace("mqdefault", "hqdefault") || "";
             const projectIndex = String(i + 1).padStart(2, "0");
 
             return (

@@ -15,10 +15,15 @@ export function HeroPhoto() {
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
         className="absolute top-[13%] h-[74%] w-[74%] rounded-full overflow-hidden pointer-events-none z-0 shadow-[0_0_60px_rgba(6,182,212,0.4)]"
       >
-        {/* decorative only: a CSS background so search engines never pick it as the main image */}
-        <div
+        {/* decorative only: empty alt so search engines skip it; 15 KB WebP (was a 3.5 MB PNG) */}
+        <Image
+          src="/hero-circle-bg.webp"
+          alt=""
           aria-hidden="true"
-          className="absolute inset-0 bg-[url('/hero-circle-bg.png')] bg-cover bg-center -scale-x-100 scale-105"
+          fill
+          priority
+          sizes="(max-width: 768px) 70vw, 360px"
+          className="object-cover -scale-x-100 scale-105"
         />
       </motion.div>
 
