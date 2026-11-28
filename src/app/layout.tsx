@@ -80,7 +80,7 @@ const jsonLd = {
       name: siteConfig.name,
       alternateName: ["Abd Nimit", "Abdullah Ibne Ali"],
       url: siteConfig.url,
-      image: `${siteConfig.url}/hero-photo.jpg`,
+      image: `${siteConfig.url}/abdullah-ibne-ali-full-stack-developer.jpg`,
       jobTitle: "Full-Stack Web Developer",
       description: siteConfig.description,
       knowsAbout: [

@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1.0,
+      images: [`${siteConfig.url}/abdullah-ibne-ali-full-stack-developer.jpg`],
     },
   ];
 }

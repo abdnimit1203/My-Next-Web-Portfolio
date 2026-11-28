@@ -15,24 +15,22 @@ export function HeroPhoto() {
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
         className="absolute top-[13%] h-[74%] w-[74%] rounded-full overflow-hidden pointer-events-none z-0 shadow-[0_0_60px_rgba(6,182,212,0.4)]"
       >
-        <Image
-          src="/hero-circle-bg.png"
-          alt="Glowing Circle Background"
-          fill
-          priority
-          className="object-cover -scale-x-100 scale-105"
+        {/* decorative only: a CSS background so search engines never pick it as the main image */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[url('/hero-circle-bg.png')] bg-cover bg-center -scale-x-100 scale-105"
         />
       </motion.div>
 
-      {/* Main Avatar / Subject Container (Version 1 using hero-DP.jpg) */}
+      {/* Main Avatar / Subject Container (Version 1 using abdullah-ibne-ali-full-stack-developer.jpg) */}
       <motion.div
         animate={{ y: [0, -6, 0] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
         className="relative z-10 h-[88%] w-[88%] overflow-hidden rounded-full border-2 border-white/30 shadow-2xl shadow-slate-950/90"
       >
         <Image
-          src="/hero-DP.jpg"
-          alt="Abdullah Ibne Ali"
+          src="/abdullah-ibne-ali-full-stack-developer.jpg"
+          alt="Abdullah Ibne Ali — Full-Stack Web Developer"
           fill
           priority
           className="object-cover scale-105"
