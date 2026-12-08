@@ -83,8 +83,8 @@ const jsonLd = {
       primaryImageOfPage: {
         "@type": "ImageObject",
         "@id": `${siteConfig.url}/#primaryimage`,
-        url: `${siteConfig.url}/abdullah-ibne-ali-web-developer.jpg`,
-        contentUrl: `${siteConfig.url}/abdullah-ibne-ali-web-developer.jpg`,
+        url: `${siteConfig.url}/abdullah-ibne-ali-full-stack-web-developer.jpg`,
+        contentUrl: `${siteConfig.url}/abdullah-ibne-ali-full-stack-web-developer.jpg`,
         width: 1024,
         height: 1024,
         caption: "Abdullah Ibne Ali, Full-Stack Web Developer",
@@ -96,7 +96,7 @@ const jsonLd = {
       name: siteConfig.name,
       alternateName: ["Abd Nimit", "Abdullah Ibne Ali"],
       url: siteConfig.url,
-      image: `${siteConfig.url}/abdullah-ibne-ali-web-developer.jpg`,
+      image: `${siteConfig.url}/abdullah-ibne-ali-full-stack-web-developer.jpg`,
       jobTitle: "Full-Stack Web Developer",
       description: siteConfig.description,
       knowsAbout: [

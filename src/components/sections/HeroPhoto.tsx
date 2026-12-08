@@ -37,7 +37,7 @@ export function HeroPhoto() {
           className="hero-subject-glow absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(237,233,254,0.50),rgba(196,181,253,0.20)_36%,transparent_64%)]"
         />
         <Image
-          src="/abdullah-ibne-ali-cutout.webp"
+          src="/abdullah-ibne-ali-full-stack-web-developer.webp"
           alt="Abdullah Ibne Ali, Full-Stack Web Developer"
           fill
           priority
