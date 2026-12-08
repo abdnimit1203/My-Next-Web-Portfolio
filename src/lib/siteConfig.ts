@@ -23,5 +23,5 @@ export const siteConfig = {
     "portfolio",
   ],
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://abdullah-ibne-ali.vercel.app",
-  ogImage: "/abdullah-ibne-ali-portfolio-preview.jpg",
+  ogImage: "/abdullah-ibne-ali-portfolio-preview.jpg?v=2", // bump ?v= after changing the image so LinkedIn/Facebook refetch
 };
