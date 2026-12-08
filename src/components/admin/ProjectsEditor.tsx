@@ -48,7 +48,8 @@ export function ProjectsEditor() {
   const [dropActive, setDropActive] = useState(false);
   const [orderDirty, setOrderDirty] = useState(false);
   const [savingOrder, setSavingOrder] = useState(false);
-  const dragRow = useRef<{ group: string; index: number } | null>(null);
+  const [view, setView] = useState<string>("all");
+  const dragRow = useRef<{ view: string; index: number } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const load = async () => {
@@ -137,22 +138,21 @@ export function ProjectsEditor() {
     return groups.map((g) => ({ ...g, items: projects.filter((p) => groupOf(p) === g.value) })).filter((g) => g.items.length);
   }, [projects, categories]);
 
-  const reorderInGroup = (group: string, from: number, to: number) => {
-    const items = grouped.find((g) => g.value === group)?.items ?? [];
-    const moved = move(items, from, to);
-    if (moved === items) return;
-    const others = projects.filter((p) => !items.includes(p));
-    setProjects([...others, ...moved]);
+  // One global order drives everything: "All Work" shows it whole, each
+  // category tab shows its slice. Moving inside a slice swaps positions in
+  // the global list, so the site's All Work and category tabs always agree.
+  const visible = view === "all" ? projects : grouped.find((g) => g.value === view)?.items ?? [];
+
+  const moveInView = (from: number, to: number) => {
+    if (to < 0 || to >= visible.length || from === to) return;
+    setProjects((list) => move(list, list.indexOf(visible[from]), list.indexOf(visible[to])));
     setOrderDirty(true);
   };
 
   const saveOrder = async () => {
     setSavingOrder(true);
     try {
-      // Order follows the category groups, so "All Work" on the site lists
-      // category by category, each in the order chosen here.
-      const sequence = grouped.flatMap((g) => g.items);
-      await adminApi.reorderProjects(sequence.map((p, i) => ({ id: p._id, order: i })));
+      await adminApi.reorderProjects(projects.map((p, i) => ({ id: p._id, order: i })));
       await load();
     } finally {
       setSavingOrder(false);
@@ -183,13 +183,16 @@ export function ProjectsEditor() {
 
         <div className="grid gap-5 md:grid-cols-2">
           <label className="space-y-1.5"><span className={label}>Title</span>
-            <input className={input} value={form.title} onChange={(e) => set("title", e.target.value)} placeholder="AURA Wellness & Beauty Studio" />
+            <input className={input} value={form.title} onChange={(e) => set("title", e.target.value)} placeholder="Project name" />
           </label>
           <label className="space-y-1.5"><span className={label}>Category <a href="/admin/dashboard/categories" className="font-normal text-purple-300 hover:underline">· manage</a></span>
-            <select className={input} value={form.category ?? ""} onChange={(e) => set("category", e.target.value as Draft["category"])}>
+            <span className="relative block">
+            <select className={`${input} cursor-pointer appearance-none pr-10`} value={form.category ?? ""} onChange={(e) => set("category", e.target.value as Draft["category"])}>
               <option value="">No category</option>
               {categories.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
             </select>
+            <FiChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-violet-200" />
+            </span>
           </label>
           <label className="space-y-1.5 md:col-span-2"><span className={label}>Description</span>
             <textarea className={input} rows={4} value={form.description} onChange={(e) => set("description", e.target.value)} />
@@ -341,56 +344,68 @@ export function ProjectsEditor() {
       </form>
 
       {/* ================= LIST ================= */}
-      <section className="space-y-5">
-        <div className="flex items-center justify-between">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300">Order by category</h3>
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300">Display order</h3>
+            <p className="text-[0.7rem] text-slate-400">Top of &ldquo;All Work&rdquo; shows first on the site. Drag or use the arrows, then save.</p>
+          </div>
           <button onClick={saveOrder} disabled={!orderDirty || savingOrder}
             className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${orderDirty ? "glass-button-primary text-white" : "border border-white/10 text-slate-400"} disabled:cursor-not-allowed`}>
             {savingOrder ? <FiLoader className="animate-spin" /> : <FiSave />} {orderDirty ? "Save order" : "Order saved"}
           </button>
         </div>
 
-        {loading ? (
-          <p className="p-8 text-center text-sm text-slate-400">Loading projects…</p>
-        ) : (
-          grouped.map((g) => (
-            <div key={g.value || "none"} className="glass-card rounded-2xl p-4">
-              <p className="mb-3 flex items-center gap-2 text-sm font-bold text-white">
-                {g.label} <span className="rounded-md bg-white/10 px-1.5 py-0.5 text-[0.65rem] font-mono text-slate-300">{g.items.length}</span>
-              </p>
-              <ul className="space-y-2">
-                {g.items.map((p, i) => (
-                  <li key={p._id} draggable
-                    onDragStart={() => (dragRow.current = { group: g.value, index: i })}
-                    onDragOver={(e) => { if (dragRow.current?.group === g.value) e.preventDefault(); }}
-                    onDrop={(e) => { e.preventDefault(); if (dragRow.current?.group === g.value) reorderInGroup(g.value, dragRow.current.index, i); dragRow.current = null; }}
-                    className={`flex items-center gap-3 rounded-xl border bg-slate-900/50 p-2.5 transition hover:border-purple-300/40 ${form._id === p._id ? "border-purple-300/70" : "border-white/10"}`}>
-                    <FiMove className="shrink-0 cursor-grab text-slate-400" title="Drag to reorder" />
-                    <span className="w-5 text-center font-mono text-xs text-slate-400">{i + 1}</span>
-                    {p.images?.[0] ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={p.images[0]} alt="" className="h-11 w-16 shrink-0 rounded-md object-cover object-top" referrerPolicy="no-referrer" />
-                    ) : <div className="h-11 w-16 shrink-0 rounded-md bg-slate-800" />}
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-white">{p.title}</p>
-                      <p className="flex items-center gap-2 text-[0.7rem] text-slate-400">
-                        {p.featured && <span className="flex items-center gap-1 text-amber-300"><FiStar /> Featured</span>}
-                        {p.active === false && <span className="flex items-center gap-1 text-rose-300"><FiEyeOff /> Hidden</span>}
-                        <span>{p.images?.length ?? 0} images{p.videoUrl ? " · video" : ""}</span>
-                      </p>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-1">
-                      <button onClick={() => reorderInGroup(g.value, i, i - 1)} disabled={i === 0} className="rounded-lg p-2 text-slate-200 hover:bg-white/10 disabled:opacity-25" aria-label="Move up"><FiChevronUp /></button>
-                      <button onClick={() => reorderInGroup(g.value, i, i + 1)} disabled={i === g.items.length - 1} className="rounded-lg p-2 text-slate-200 hover:bg-white/10 disabled:opacity-25" aria-label="Move down"><FiChevronDown /></button>
-                      <button onClick={() => edit(p)} className="rounded-lg p-2 text-purple-200 hover:bg-purple-500/20" aria-label="Edit"><FiEdit2 /></button>
-                      <button onClick={() => remove(p)} className="rounded-lg p-2 text-rose-300 hover:bg-rose-500/20" aria-label="Delete"><FiTrash2 /></button>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))
-        )}
+        <div className="flex flex-wrap gap-2">
+          {[{ value: "all", label: "All Work", count: projects.length }, ...grouped.map((g) => ({ value: g.value, label: g.label, count: g.items.length }))].map((t) => (
+            <button key={t.value || "none"} onClick={() => setView(t.value)}
+              className={`flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${view === t.value ? "border-violet-300/60 bg-violet-600/80 text-white" : "border-violet-300/25 bg-slate-900/60 text-slate-200 hover:border-violet-300/50"}`}>
+              {t.label}
+              <span className="rounded-md bg-white/15 px-1.5 py-0.5 font-mono text-[0.65rem]">{t.count}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="glass-card rounded-2xl p-4">
+          {loading ? (
+            <p className="p-8 text-center text-sm text-slate-400">Loading projects…</p>
+          ) : visible.length === 0 ? (
+            <p className="p-8 text-center text-sm text-slate-400">No projects here yet.</p>
+          ) : (
+            <ul className="space-y-2">
+              {visible.map((p, i) => (
+                <li key={p._id} draggable
+                  onDragStart={() => (dragRow.current = { view, index: i })}
+                  onDragOver={(e) => { if (dragRow.current?.view === view) e.preventDefault(); }}
+                  onDrop={(e) => { e.preventDefault(); if (dragRow.current?.view === view) moveInView(dragRow.current.index, i); dragRow.current = null; }}
+                  className={`flex items-center gap-3 rounded-xl border bg-slate-900/50 p-2.5 transition hover:border-violet-300/45 ${form._id === p._id ? "border-violet-300/70" : "border-white/[0.12]"}`}>
+                  <FiMove className="shrink-0 cursor-grab text-slate-400" title="Drag to reorder" />
+                  <span className="w-5 text-center font-mono text-xs text-slate-400">{i + 1}</span>
+                  {p.images?.[0] ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={p.images[0]} alt="" className="h-11 w-16 shrink-0 rounded-md object-cover object-top" referrerPolicy="no-referrer" />
+                  ) : <div className="h-11 w-16 shrink-0 rounded-md bg-slate-800" />}
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold text-white">{p.title}</p>
+                    <p className="flex flex-wrap items-center gap-x-2 text-[0.7rem] text-slate-400">
+                      {view === "all" && <span className="text-violet-200">{categories.find((c) => c.value === p.category)?.short || "No category"}</span>}
+                      {p.featured && <span className="flex items-center gap-1 text-amber-300"><FiStar /> Featured</span>}
+                      {p.active === false && <span className="flex items-center gap-1 text-rose-300"><FiEyeOff /> Hidden</span>}
+                      <span>{p.images?.length ?? 0} images{p.videoUrl ? " · video" : ""}</span>
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-0.5">
+                    <button onClick={() => moveInView(i, 0)} disabled={i === 0} className="rounded-lg px-1.5 py-2 text-[0.65rem] font-bold text-slate-200 hover:bg-white/10 disabled:opacity-25" title="Move to top" aria-label="Move to top">TOP</button>
+                    <button onClick={() => moveInView(i, i - 1)} disabled={i === 0} className="rounded-lg p-2 text-slate-200 hover:bg-white/10 disabled:opacity-25" aria-label="Move up"><FiChevronUp /></button>
+                    <button onClick={() => moveInView(i, i + 1)} disabled={i === visible.length - 1} className="rounded-lg p-2 text-slate-200 hover:bg-white/10 disabled:opacity-25" aria-label="Move down"><FiChevronDown /></button>
+                    <button onClick={() => edit(p)} className="rounded-lg p-2 text-purple-200 hover:bg-purple-500/20" aria-label="Edit"><FiEdit2 /></button>
+                    <button onClick={() => remove(p)} className="rounded-lg p-2 text-rose-300 hover:bg-rose-500/20" aria-label="Delete"><FiTrash2 /></button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </section>
     </div>
   );
