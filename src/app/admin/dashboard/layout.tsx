@@ -46,8 +46,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     <AuthGuard>
       <div className="admin-slate min-h-screen text-slate-100 flex flex-col md:flex-row">
         {/* Mobile Sticky Header Bar with Breadcrumbs */}
-        <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between border-b border-white/10 bg-slate-950/90 px-4 py-3 backdrop-blur-xl md:hidden">
-          <div className="flex items-center gap-2 text-xs font-semibold">
+        <header className="fixed inset-x-0 top-0 z-40 flex items-center gap-3 border-b border-white/10 bg-slate-950/90 px-4 py-3 backdrop-blur-xl md:hidden">
+          <button
+            onClick={() => setMobileMenuOpen(true)}
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-violet-300/30 bg-slate-900 text-slate-100 hover:text-white"
+            aria-label="Open menu"
+          >
+            <FiMenu className="text-lg" />
+          </button>
+          <div className="flex min-w-0 items-center gap-2 text-xs font-semibold">
             <Link href="/" className="flex items-center gap-1.5 text-white">
               {/* eslint-disable-next-html-element-suppress */}
               <img src="/logoABD.png" alt="ABD Logo" className="h-5 w-5 object-contain" />
@@ -59,14 +66,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               {activeNavItem.label}
             </span>
           </div>
-
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-slate-900 text-slate-200 hover:text-white"
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <FiX className="text-lg" /> : <FiMenu className="text-lg" />}
-          </button>
         </header>
 
         {/* Mobile: dim the page behind the open drawer; tap to close */}
@@ -80,6 +79,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
           } fixed inset-y-0 left-0 z-50 flex w-72 shrink-0 flex-col justify-between overflow-y-auto admin-sidebar border-r p-6 transition-transform duration-200 md:sticky md:top-0 md:z-30 md:h-screen md:w-64 md:translate-x-0`}
         >
+          <button
+            onClick={() => setMobileMenuOpen(false)}
+            className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-lg border border-violet-300/30 bg-slate-900/80 text-slate-100 hover:text-white md:hidden"
+            aria-label="Close menu"
+          >
+            <FiX className="text-lg" />
+          </button>
           <div className="space-y-6">
             {/* Header / Brand & Profile info */}
             <div className="space-y-4 border-b border-white/10 pb-5">

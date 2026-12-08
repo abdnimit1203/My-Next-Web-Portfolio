@@ -116,8 +116,10 @@ body {
   background: #1b1c23;
   color: #f4f4f7;
 }
+/* No `position` here: it would override Tailwind's fixed/sticky on the
+   sidebar (unlayered CSS beats utilities). fixed and sticky are already
+   positioned, so the ::before grid still anchors to the sidebar. */
 .admin-sidebar {
-  position: relative;
   isolation: isolate;
   background: linear-gradient(180deg, #221a3d 0%, #171425 42%, #111016 100%);
   border-color: rgba(167, 139, 250, 0.22);
