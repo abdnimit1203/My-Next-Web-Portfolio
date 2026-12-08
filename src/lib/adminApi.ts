@@ -16,6 +16,8 @@ export const adminApi = {
   update: <T>(resource: string, id: string, data: unknown) =>
     authedFetch(`/admin/${resource}/${id}`, { method: "PUT", body: JSON.stringify(data) }).then((r) => json<T>(r)),
   remove: (resource: string, id: string) => authedFetch(`/admin/${resource}/${id}`, { method: "DELETE" }),
+  reorderProjects: (items: { id: string; order: number }[]) =>
+    authedFetch("/admin/projects/reorder", { method: "PUT", body: JSON.stringify(items) }),
 };
 
 export type { SocialLink, Skill, Project, Testimonial };

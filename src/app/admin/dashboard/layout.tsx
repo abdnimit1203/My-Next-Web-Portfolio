@@ -42,7 +42,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   return (
     <AuthGuard>
-      <div className="min-h-screen bg-[#070a12] text-slate-100 flex flex-col md:flex-row">
+      <div className="admin-slate min-h-screen text-slate-100 flex flex-col md:flex-row">
         {/* Mobile Sticky Header Bar with Breadcrumbs */}
         <header className="sticky top-0 z-40 flex items-center justify-between border-b border-white/10 bg-slate-950/90 px-4 py-3 backdrop-blur-xl md:hidden">
           <div className="flex items-center gap-2 text-xs font-semibold">

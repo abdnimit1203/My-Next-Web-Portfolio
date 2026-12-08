@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { adminApi } from "@/lib/adminApi";
-import { uploadImage } from "@/lib/uploadImage";
+import { uploadImage, type UploadFolder } from "@/lib/uploadImage";
 import { FiPlus, FiEdit2, FiTrash2, FiUpload, FiCheck, FiX, FiLayers } from "react-icons/fi";
 import Image from "next/image";
 
@@ -104,7 +104,8 @@ export function ResourceEditor({ resource, fields, title }: { resource: string; 
     if (!file) return;
     setUploadingField(fieldName);
     try {
-      const url = await uploadImage(file);
+      const folder = (["testimonials", "skills", "socials"].includes(resource) ? `/${resource}` : "/misc") as UploadFolder;
+      const url = await uploadImage(file, folder);
       setForm((f) => ({ ...f, [fieldName]: url }));
     } finally {
       setUploadingField(null);

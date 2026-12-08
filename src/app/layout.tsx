@@ -75,6 +75,17 @@ const jsonLd = {
       inLanguage: "en-US",
     },
     {
+      "@type": "ProfilePage",
+      "@id": `${siteConfig.url}/#profilepage`,
+      url: siteConfig.url,
+      name: siteConfig.name,
+      mainEntity: { "@id": `${siteConfig.url}/#person` },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${siteConfig.url}/abdullah-ibne-ali-full-stack-developer.png`,
+      },
+    },
+    {
       "@type": "Person",
       "@id": `${siteConfig.url}/#person`,
       name: siteConfig.name,

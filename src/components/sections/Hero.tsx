@@ -17,14 +17,9 @@ export function Hero({ hero, socials }: { hero: HeroContent | null; socials: Soc
     ? hero.typewriterRoles
     : ["Full Stack Developer @ Classytic", "MERN Stack Specialist", "Next.js & React Engineer"];
 
-  const stagger = {
-    hidden: {},
-    show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
-  };
-  const fadeUp = {
-    hidden: { opacity: 0, y: 24 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-  };
+  // Entrance is plain CSS (see .hero-enter in globals.css) so the hero shows
+  // as soon as the HTML arrives, even on slow machines before JS hydrates.
+  const enter = (i: number) => ({ className: "hero-enter", style: { animationDelay: `${0.1 + i * 0.1}s` } });
 
   return (
     <section id="hero" className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 py-16 md:py-24 md:grid-cols-2 overflow-hidden">
@@ -32,35 +27,35 @@ export function Hero({ hero, socials }: { hero: HeroContent | null; socials: Soc
       <div className="pointer-events-none absolute -top-20 -left-20 h-96 w-96 rounded-full bg-purple-600/20 blur-[120px]" />
       <div className="pointer-events-none absolute top-1/2 right-0 h-96 w-96 rounded-full bg-blue-600/20 blur-[120px]" />
 
-      <motion.div variants={stagger} initial="hidden" animate="show" className="max-w-xl">
+      <div className="max-w-xl">
         {/* Classytic Work Badge */}
-        <motion.div variants={fadeUp} className="mb-4 inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-950/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-purple-300 backdrop-blur-md">
+        <div style={enter(0).style} className="hero-enter mb-4 inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-950/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-purple-300 backdrop-blur-md">
           <FiBriefcase className="text-purple-400" />
           <span>Full-Stack Dev & Business Development @ <strong className="text-white font-bold underline decoration-purple-400">Classytic</strong></span>
-        </motion.div>
+        </div>
 
         {/* Reference Headline styling */}
-        <motion.h1 variants={fadeUp} className="text-4xl font-extrabold tracking-tight md:text-6xl text-white">
+        <h1 style={enter(1).style} className="hero-enter text-4xl font-extrabold tracking-tight md:text-6xl text-white">
           Abdullah <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">Ibne Ali</span>
-        </motion.h1>
+        </h1>
 
         {/* Typewriter role */}
-        <motion.h2 variants={fadeUp} className="mt-3 min-h-8 text-lg font-semibold text-cyan-400 md:text-xl flex items-center gap-2">
+        <h2 style={enter(2).style} className="hero-enter mt-3 min-h-8 text-lg font-semibold text-cyan-400 md:text-xl flex items-center gap-2">
           <span>Role:</span>
           <span className="text-purple-300">
             <Typewriter words={roles} loop={0} cursor cursorStyle="|" typeSpeed={70} deleteSpeed={40} delaySpeed={1500} />
           </span>
-        </motion.h2>
+        </h2>
 
         {/* Slogan & Subheadline */}
-        <motion.p variants={fadeUp} className="mt-5 text-base leading-relaxed text-slate-300 md:text-lg">
+        <p style={enter(3).style} className="hero-enter mt-5 text-base leading-relaxed text-slate-300 md:text-lg">
           I Design & Build Experiences That Make an <span className="font-semibold text-purple-400 underline decoration-purple-500/50 underline-offset-4">Impact.</span>
           <br />
           <span className="mt-2 block text-sm text-slate-400">{subheadline}</span>
-        </motion.p>
+        </p>
 
         {/* Action Buttons */}
-        <motion.div variants={fadeUp} className="mt-8 flex flex-wrap items-center gap-4">
+        <div style={enter(4).style} className="hero-enter mt-8 flex flex-wrap items-center gap-4">
           <motion.a
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
@@ -84,41 +79,34 @@ export function Hero({ hero, socials }: { hero: HeroContent | null; socials: Soc
               <span>View Resume</span>
             </motion.a>
           )}
-        </motion.div>
+        </div>
 
         {/* Social Icons Strip */}
-        <motion.div variants={fadeUp} className="mt-8 flex items-center gap-4 border-t border-white/10 pt-6">
+        <div style={enter(5).style} className="hero-enter mt-8 flex items-center gap-4 border-t border-white/10 pt-6">
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Follow Me:</span>
           <div className="flex gap-4 text-xl text-purple-400">
             {socials.map((social, i) => (
               <motion.a
                 key={social._id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.6 + i * 0.1 }}
+                style={{ animationDelay: `${0.65 + i * 0.08}s` }}
                 whileHover={{ scale: 1.25, color: "#38bdf8" }}
                 href={social.url}
                 target="_blank"
                 rel="noreferrer"
                 aria-label={social.platform}
-                className="transition-colors duration-200"
+                className="hero-enter transition-colors duration-200"
               >
                 <SocialIcon iconKey={social.iconKey} />
               </motion.a>
             ))}
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
 
       {/* Hero Photo / Avatar Side */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9, x: 30 }}
-        animate={{ opacity: 1, scale: 1, x: 0 }}
-        transition={{ duration: 0.7, delay: 0.2 }}
-        className="relative"
-      >
+      <div className="hero-enter-right relative">
         {HAS_HERO_FRAMES ? <HeroCanvas /> : <HeroPhoto />}
-      </motion.div>
+      </div>
     </section>
   );
 }

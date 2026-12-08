@@ -15,15 +15,12 @@ export function HeroPhoto() {
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
         className="absolute top-[13%] h-[74%] w-[74%] rounded-full overflow-hidden pointer-events-none z-0 shadow-[0_0_60px_rgba(6,182,212,0.4)]"
       >
-        {/* decorative only: empty alt so search engines skip it; 15 KB WebP (was a 3.5 MB PNG) */}
-        <Image
-          src="/hero-circle-bg.webp"
-          alt=""
+        {/* Decorative globe as a CSS background, not an <img>: search engines then
+            pick Abdullah's photo (not the globe) as the page thumbnail. */}
+        <div
           aria-hidden="true"
-          fill
-          priority
-          sizes="(max-width: 768px) 70vw, 360px"
-          className="object-cover -scale-x-100 scale-105"
+          className="absolute inset-0 bg-cover bg-center -scale-x-100 scale-105"
+          style={{ backgroundImage: "url(/hero-circle-bg.webp)" }}
         />
       </motion.div>
 
@@ -45,11 +42,9 @@ export function HeroPhoto() {
 
       {/* Floating Experience Badge */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.8, x: 20 }}
-        animate={{ opacity: 1, scale: 1, x: 0 }}
-        transition={{ duration: 0.6, delay: 0.4 }}
         whileHover={{ scale: 1.08 }}
-        className="glass-card absolute bottom-2 right-0 sm:right-1 z-20 flex items-center gap-3 rounded-2xl border border-white/15 bg-slate-950/85 px-4 py-3 shadow-2xl backdrop-blur-xl"
+        style={{ animationDelay: "0.5s" }}
+        className="hero-enter glass-card absolute bottom-2 right-0 sm:right-1 z-20 flex items-center gap-3 rounded-2xl border border-white/15 bg-slate-950/85 px-4 py-3 shadow-2xl backdrop-blur-xl"
       >
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-lg font-bold text-white shadow-md">
           2+
@@ -62,11 +57,9 @@ export function HeroPhoto() {
 
       {/* Floating Code Card */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.8, x: -20 }}
-        animate={{ opacity: 1, scale: 1, x: 0 }}
-        transition={{ duration: 0.6, delay: 0.6 }}
         whileHover={{ scale: 1.08 }}
-        className="glass-card absolute top-6 -left-2 sm:-left-4 z-20 rounded-2xl border border-cyan-500/40 bg-slate-950/85 px-4 py-2.5 font-mono text-xs text-cyan-400 shadow-xl backdrop-blur-xl"
+        style={{ animationDelay: "0.7s" }}
+        className="hero-enter glass-card absolute top-6 -left-2 sm:-left-4 z-20 rounded-2xl border border-cyan-500/40 bg-slate-950/85 px-4 py-2.5 font-mono text-xs text-cyan-400 shadow-xl backdrop-blur-xl"
       >
         <div className="flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-ping" />

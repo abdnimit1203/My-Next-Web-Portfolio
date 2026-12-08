@@ -73,6 +73,42 @@ body {
   box-shadow: 0 0 35px rgba(168, 85, 247, 0.6);
 }
 
+/* Admin dashboard: softer mid-slate theme. Tailwind v4 utilities read these
+   variables, so redefining them on the admin root re-tints every slate-* class
+   inside it without touching the public site. */
+.admin-slate {
+  --color-slate-950: #2c3749;
+  --color-slate-900: #344157;
+  --color-slate-800: #3e4c64;
+  --color-slate-700: #4d5d77;
+  --color-slate-600: #6b7c95;
+  --color-slate-500: #9aa8bc;
+  --color-slate-400: #b9c4d3;
+  --color-slate-300: #d5dde7;
+  background: #2f3b4f;
+}
+.admin-slate .glass-card {
+  background: rgba(64, 79, 103, 0.55);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 30px -8px rgba(15, 23, 42, 0.45), inset 0 1px 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Hero entrance: plain CSS so the hero is visible the moment HTML arrives,
+   without waiting for JavaScript to load and hydrate. */
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-fade-in-right {
+  from { opacity: 0; transform: translateX(24px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.hero-enter { animation: hero-fade-up 0.55s ease-out both; }
+.hero-enter-right { animation: hero-fade-in-right 0.7s ease-out 0.15s both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter, .hero-enter-right { animation: none; }
+}
+
 /* Old Project Hover Image Scroll Effect */
 .screen-scroll-container {
   width: 100%;

@@ -150,12 +150,12 @@ function ImageViewer({
       className="fixed inset-0 z-[1000] flex flex-col bg-slate-950/95 backdrop-blur-md"
     >
       {/* Toolbar */}
-      <div className="flex items-center gap-2 border-b border-white/10 px-3 py-2 sm:px-5">
+      <div className="flex items-center gap-2 border-b border-white/10 px-3 py-2.5 sm:px-5">
         <button
           onClick={onBack}
-          className="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-white/20 hover:text-white transition"
+          className="flex items-center gap-2 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-purple-900/40 border border-purple-300/40 hover:brightness-110 transition"
         >
-          <FiArrowLeft /> Back to project
+          <FiArrowLeft className="text-base" /> Back to project
         </button>
         <p className="hidden sm:block truncate text-xs text-slate-400 ml-2">{title}</p>
         <span className="ml-auto font-mono text-[0.7rem] text-slate-400">
@@ -195,7 +195,9 @@ function ImageViewer({
           onPointerLeave={() => (drag.current = null)}
           className={`h-full w-full overflow-auto overscroll-contain ${zoom > 1 ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in"}`}
         >
-          <div className="mx-auto py-4 px-2 sm:px-14" style={{ width: `${zoom * 100}%`, maxWidth: `${zoom * 1200}px` }}>
+          {/* min-h-full + items-center: a short image sits in the middle of the screen; a tall one scrolls from the top */}
+          <div className="flex min-h-full items-center py-4 px-2 sm:px-16">
+          <div className="mx-auto" style={{ width: `${zoom * 100}%`, maxWidth: `${zoom * 1200}px` }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={images[index]}
@@ -204,6 +206,7 @@ function ImageViewer({
               draggable={false}
               className="block w-full h-auto rounded-lg shadow-2xl select-none"
             />
+          </div>
           </div>
         </div>
 
