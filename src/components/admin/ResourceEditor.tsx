@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { adminApi } from "@/lib/adminApi";
 import { uploadImage, type UploadFolder } from "@/lib/uploadImage";
-import { FiPlus, FiEdit2, FiTrash2, FiUpload, FiCheck, FiX, FiLayers } from "react-icons/fi";
+import { FiPlus, FiEdit2, FiTrash2, FiUpload, FiCheck, FiX, FiLayers, FiChevronDown } from "react-icons/fi";
 import Image from "next/image";
 
 export interface FieldConfig {
@@ -11,6 +11,8 @@ export interface FieldConfig {
   label: string;
   type: "text" | "textarea" | "number" | "image" | "boolean" | "list" | "tech-select" | "select";
   options?: readonly { value: string; label: string }[];
+  /** Text of the empty first option in a "select" field. */
+  placeholder?: string;
 }
 
 export const COMMON_TECH_ICONS = [
@@ -288,18 +290,21 @@ export function ResourceEditor({ resource, fields, title }: { resource: string; 
                   )}
                 </div>
               ) : field.type === "select" ? (
+                <span className="relative block">
                 <select
-                  className="rounded-xl border border-white/10 bg-slate-900/80 p-3 text-sm text-white focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 transition"
+                  className="w-full cursor-pointer appearance-none rounded-xl border border-white/10 bg-slate-900/80 p-3 pr-10 text-sm text-white focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 transition"
                   value={(form[field.name] as string) ?? ""}
                   onChange={(e) => setForm((f) => ({ ...f, [field.name]: e.target.value }))}
                 >
-                  <option value="">No category</option>
+                  <option value="">{field.placeholder ?? "None"}</option>
                   {field.options?.map((opt) => (
                     <option key={opt.value} value={opt.value}>
                       {opt.label}
                     </option>
                   ))}
                 </select>
+                <FiChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-violet-200" />
+                </span>
               ) : field.type === "list" ? (
                 <input
                   className="rounded-xl border border-white/10 bg-slate-900/80 p-3 text-sm text-white placeholder-slate-500 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 transition"
