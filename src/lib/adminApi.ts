@@ -1,5 +1,5 @@
 import { authedFetch } from "./authClient";
-import type { HeroContent, SocialLink, Skill, Project, Testimonial } from "./types";
+import type { HeroContent, SocialLink, Skill, Project, Testimonial, Category } from "./types";
 
 async function json<T>(res: Response): Promise<T> {
   return res.json() as Promise<T>;
@@ -18,6 +18,8 @@ export const adminApi = {
   remove: (resource: string, id: string) => authedFetch(`/admin/${resource}/${id}`, { method: "DELETE" }),
   reorderProjects: (items: { id: string; order: number }[]) =>
     authedFetch("/admin/projects/reorder", { method: "PUT", body: JSON.stringify(items) }),
+  reorderCategories: (items: { id: string; order: number }[]) =>
+    authedFetch("/admin/categories/reorder", { method: "PUT", body: JSON.stringify(items) }),
 };
 
-export type { SocialLink, Skill, Project, Testimonial };
+export type { SocialLink, Skill, Project, Testimonial, Category };

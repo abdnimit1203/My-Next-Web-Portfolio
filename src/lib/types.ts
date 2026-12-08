@@ -1,5 +1,3 @@
-import type { ProjectCategory } from "./projectCategories";
-
 export interface HeroContent {
   _id: string;
   headline: string;
@@ -39,7 +37,15 @@ export interface Project {
   demoPassword?: string;
   featured: boolean;
   active?: boolean;
-  category?: ProjectCategory | "";
+  category?: string; // Category.value
+  order: number;
+}
+
+export interface Category {
+  _id: string;
+  value: string;
+  label: string;
+  short: string;
   order: number;
 }
 

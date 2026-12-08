@@ -3,19 +3,18 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiGithub, FiExternalLink, FiMaximize2, FiKey, FiStar, FiPlay } from "react-icons/fi";
-import type { Project } from "@/lib/types";
-import { PROJECT_CATEGORIES, type ProjectCategory } from "@/lib/projectCategories";
+import type { Project, Category } from "@/lib/types";
 import { SectionHeading } from "./About";
 import { ProjectModal } from "../ProjectModal";
 
-export function Projects({ projects }: { projects: Project[] }) {
+export function Projects({ projects, categories }: { projects: Project[]; categories: Category[] }) {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [filter, setFilter] = useState<"all" | "featured" | ProjectCategory>("all");
+  const [filter, setFilter] = useState<string>("all");
 
   const activeProjects = projects.filter((p) => p.active !== false);
   const featuredCount = activeProjects.filter((p) => Boolean(p.featured)).length;
   // Only show category tabs that actually have projects in them.
-  const categoryTabs = PROJECT_CATEGORIES.map((c) => ({
+  const categoryTabs = categories.map((c) => ({
     ...c,
     count: activeProjects.filter((p) => p.category === c.value).length,
   })).filter((c) => c.count > 0);
@@ -71,7 +70,7 @@ export function Projects({ projects }: { projects: Project[] }) {
             }`}
           >
             <span className={`h-1.5 w-1.5 rounded-full ${filter === c.value ? "bg-cyan-300 animate-pulse" : "bg-slate-600"}`} />
-            <span>{c.short}</span>
+            <span>{c.short || c.label}</span>
             <span className="rounded-md bg-white/10 px-1.5 py-0.5 text-[0.65rem]">{c.count}</span>
           </button>
         ))}

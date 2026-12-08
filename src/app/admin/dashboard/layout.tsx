@@ -17,6 +17,7 @@ import {
   FiChevronRight,
   FiMenu,
   FiX,
+  FiTag,
 } from "react-icons/fi";
 import Image from "next/image";
 
@@ -25,6 +26,7 @@ const NAV = [
   { href: "/admin/dashboard/socials", label: "Social Links", icon: FiShare2 },
   { href: "/admin/dashboard/skills", label: "Skills & Tech", icon: FiCode },
   { href: "/admin/dashboard/projects", label: "Projects", icon: FiFolder },
+  { href: "/admin/dashboard/categories", label: "Project Categories", icon: FiTag },
   { href: "/admin/dashboard/testimonials", label: "Testimonials", icon: FiMessageSquare },
 ];
 
@@ -71,7 +73,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <aside
           className={`${
             mobileMenuOpen ? "flex" : "hidden"
-          } md:flex flex-col justify-between w-full md:w-64 md:h-screen md:sticky md:top-0 bg-slate-950/95 border-b md:border-b-0 md:border-r border-white/10 p-6 shrink-0 backdrop-blur-xl z-30 transition-all`}
+          } md:flex flex-col justify-between w-full md:w-64 md:h-screen md:sticky md:top-0 admin-sidebar border-b md:border-b-0 md:border-r p-6 shrink-0 z-30 transition-all`}
         >
           <div className="space-y-6">
             {/* Header / Brand & Profile info */}
@@ -105,7 +107,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
             {/* Navigation links */}
             <nav className="space-y-1.5">
-              <p className="text-[0.65rem] font-bold uppercase tracking-wider text-slate-400 px-3 mb-2">Management Modules</p>
+              <p className="text-[0.65rem] font-bold uppercase tracking-wider text-violet-300/70 px-3 mb-2">Management Modules</p>
               {NAV.map((item) => {
                 const Icon = item.icon;
                 const isActive = pathname === item.href;
@@ -117,11 +119,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 ${
                       isActive
-                        ? "bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-lg shadow-purple-900/30 border border-purple-400/40"
-                        : "text-slate-400 hover:text-white hover:bg-white/5"
+                        ? "relative bg-gradient-to-r from-violet-600/90 to-indigo-600/80 text-white shadow-lg shadow-violet-950/50 ring-1 ring-violet-300/30 before:absolute before:-left-6 before:top-2 before:bottom-2 before:w-1 before:rounded-r-full before:bg-violet-300"
+                        : "text-zinc-300 hover:text-white hover:bg-white/[0.06]"
                     }`}
                   >
-                    <Icon className={`text-base ${isActive ? "text-white" : "text-slate-400"}`} />
+                    <Icon className={`text-base ${isActive ? "text-white" : "text-violet-300/80"}`} />
                     <span>{item.label}</span>
                   </Link>
                 );

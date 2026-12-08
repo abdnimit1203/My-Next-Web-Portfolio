@@ -7,8 +7,7 @@ import {
 } from "react-icons/fi";
 import { adminApi } from "@/lib/adminApi";
 import { uploadImage } from "@/lib/uploadImage";
-import { PROJECT_CATEGORIES } from "@/lib/projectCategories";
-import type { Project } from "@/lib/types";
+import type { Project, Category } from "@/lib/types";
 import { COMMON_TECH_ICONS } from "./ResourceEditor";
 
 type Draft = Omit<Project, "_id"> & { _id?: string };
@@ -18,7 +17,6 @@ const EMPTY: Draft = {
   githubUrl: "", liveUrl: "", demoEmail: "", demoPassword: "", featured: false, active: true, order: 0,
 };
 
-const GROUPS = [...PROJECT_CATEGORIES.map((c) => ({ value: c.value as string, label: c.label })), { value: "", label: "No category" }];
 
 function youtubeId(url = "") {
   const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
@@ -39,6 +37,7 @@ const label = "text-xs font-semibold text-slate-300";
 
 export function ProjectsEditor() {
   const [projects, setProjects] = useState<Project[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [form, setForm] = useState<Draft>(EMPTY);
   const [saving, setSaving] = useState(false);
@@ -54,7 +53,8 @@ export function ProjectsEditor() {
 
   const load = async () => {
     setLoading(true);
-    const data = await adminApi.list<Project>("projects");
+    const [data, cats] = await Promise.all([adminApi.list<Project>("projects"), adminApi.list<Category>("categories")]);
+    setCategories(cats);
     setProjects([...data].sort((a, b) => (a.order ?? 0) - (b.order ?? 0)));
     setOrderDirty(false);
     setLoading(false);
@@ -129,16 +129,19 @@ export function ProjectsEditor() {
   };
 
   // ---------- ordering ----------
-  const grouped = useMemo(
-    () => GROUPS.map((g) => ({ ...g, items: projects.filter((p) => (p.category ?? "") === g.value) })).filter((g) => g.items.length),
-    [projects]
-  );
+  const grouped = useMemo(() => {
+    const known = new Set(categories.map((c) => c.value));
+    const groups = [...categories.map((c) => ({ value: c.value, label: c.label })), { value: "", label: "No category" }];
+    // A project whose category was renamed away or is blank falls into "No category".
+    const groupOf = (p: Project) => (p.category && known.has(p.category) ? p.category : "");
+    return groups.map((g) => ({ ...g, items: projects.filter((p) => groupOf(p) === g.value) })).filter((g) => g.items.length);
+  }, [projects, categories]);
 
   const reorderInGroup = (group: string, from: number, to: number) => {
-    const items = projects.filter((p) => (p.category ?? "") === group);
+    const items = grouped.find((g) => g.value === group)?.items ?? [];
     const moved = move(items, from, to);
     if (moved === items) return;
-    const others = projects.filter((p) => (p.category ?? "") !== group);
+    const others = projects.filter((p) => !items.includes(p));
     setProjects([...others, ...moved]);
     setOrderDirty(true);
   };
@@ -182,10 +185,10 @@ export function ProjectsEditor() {
           <label className="space-y-1.5"><span className={label}>Title</span>
             <input className={input} value={form.title} onChange={(e) => set("title", e.target.value)} placeholder="AURA Wellness & Beauty Studio" />
           </label>
-          <label className="space-y-1.5"><span className={label}>Category</span>
+          <label className="space-y-1.5"><span className={label}>Category <a href="/admin/dashboard/categories" className="font-normal text-purple-300 hover:underline">· manage</a></span>
             <select className={input} value={form.category ?? ""} onChange={(e) => set("category", e.target.value as Draft["category"])}>
               <option value="">No category</option>
-              {PROJECT_CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
+              {categories.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
             </select>
           </label>
           <label className="space-y-1.5 md:col-span-2"><span className={label}>Description</span>

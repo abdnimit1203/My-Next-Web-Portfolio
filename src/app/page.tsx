@@ -1,4 +1,4 @@
-import { getHero, getSocials, getSkills, getProjects, getTestimonials } from "@/lib/api";
+import { getHero, getSocials, getSkills, getProjects, getTestimonials, getCategories } from "@/lib/api";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/sections/Hero";
@@ -13,12 +13,13 @@ import { ScrollProgress } from "@/components/ScrollProgress";
 import { BackgroundGlow } from "@/components/BackgroundGlow";
 
 export default async function Home() {
-  const [hero, socials, skills, projects, testimonials] = await Promise.all([
+  const [hero, socials, skills, projects, testimonials, categories] = await Promise.all([
     getHero(),
     getSocials(),
     getSkills(),
     getProjects(),
     getTestimonials(),
+    getCategories(),
   ]);
 
   return (
@@ -32,7 +33,7 @@ export default async function Home() {
         <About />
         <Stats />
         <Skills skills={skills} />
-        <Projects projects={projects} />
+        <Projects projects={projects} categories={categories} />
         <Testimonials testimonials={testimonials} />
         <Contact />
       </main>
