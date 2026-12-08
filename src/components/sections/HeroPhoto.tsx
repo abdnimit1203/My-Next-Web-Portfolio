@@ -24,18 +24,18 @@ export function HeroPhoto() {
         />
       </motion.div>
 
-      {/* Main Avatar / Subject Container (Version 1 using abdullah-ibne-ali-full-stack-developer.png) */}
+      {/* Main Avatar / Subject Container (real photo, also the JSON-LD primary image) */}
       <motion.div
         animate={{ y: [0, -6, 0] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
         className="relative z-10 h-[88%] w-[88%] overflow-hidden rounded-full border-2 border-white/30 shadow-2xl shadow-slate-950/90"
       >
         <Image
-          src="/abdullah-ibne-ali-full-stack-developer.png"
-          alt="Abdullah Ibne Ali — Full-Stack Web Developer"
+          src="/abdullah-ibne-ali-web-developer.jpg"
+          alt="Abdullah Ibne Ali, Full-Stack Web Developer"
           fill
           priority
-          className="object-cover scale-105"
+          className="object-cover object-[50%_30%] scale-110"
           sizes="(max-width: 768px) 90vw, 460px"
         />
       </motion.div>

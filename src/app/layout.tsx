@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
     siteName: siteConfig.name,
-    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: siteConfig.name, type: "image/png" }],
+    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "Abdullah Ibne Ali, Full-Stack Web Developer", type: "image/jpeg" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -82,7 +82,12 @@ const jsonLd = {
       mainEntity: { "@id": `${siteConfig.url}/#person` },
       primaryImageOfPage: {
         "@type": "ImageObject",
-        url: `${siteConfig.url}/abdullah-ibne-ali-full-stack-developer.png`,
+        "@id": `${siteConfig.url}/#primaryimage`,
+        url: `${siteConfig.url}/abdullah-ibne-ali-web-developer.jpg`,
+        contentUrl: `${siteConfig.url}/abdullah-ibne-ali-web-developer.jpg`,
+        width: 1024,
+        height: 1024,
+        caption: "Abdullah Ibne Ali, Full-Stack Web Developer",
       },
     },
     {
@@ -91,7 +96,7 @@ const jsonLd = {
       name: siteConfig.name,
       alternateName: ["Abd Nimit", "Abdullah Ibne Ali"],
       url: siteConfig.url,
-      image: `${siteConfig.url}/abdullah-ibne-ali-full-stack-developer.png`,
+      image: `${siteConfig.url}/abdullah-ibne-ali-web-developer.jpg`,
       jobTitle: "Full-Stack Web Developer",
       description: siteConfig.description,
       knowsAbout: [

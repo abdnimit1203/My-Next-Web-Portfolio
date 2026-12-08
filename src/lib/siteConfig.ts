@@ -23,5 +23,5 @@ export const siteConfig = {
     "portfolio",
   ],
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://abdullah-ibne-ali.vercel.app",
-  ogImage: "/og-image.png",
+  ogImage: "/og-abdullah-ibne-ali.jpg",
 };
