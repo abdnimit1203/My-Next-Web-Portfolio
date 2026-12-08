@@ -30,12 +30,18 @@ export function HeroPhoto() {
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
         className="relative z-10 h-[88%] w-[88%] overflow-hidden rounded-full border-2 border-white/30 shadow-2xl shadow-slate-950/90"
       >
+        {/* Soft light behind head and shoulders so the navy shirt and dark
+            hair stand out from the blue globe. */}
+        <div
+          aria-hidden="true"
+          className="hero-subject-glow absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(237,233,254,0.50),rgba(196,181,253,0.20)_36%,transparent_64%)]"
+        />
         <Image
-          src="/abdullah-ibne-ali-web-developer.jpg"
+          src="/abdullah-ibne-ali-cutout.webp"
           alt="Abdullah Ibne Ali, Full-Stack Web Developer"
           fill
           priority
-          className="object-cover object-[50%_30%] scale-110"
+          className="object-cover object-[50%_35%] scale-105"
           sizes="(max-width: 768px) 90vw, 460px"
         />
       </motion.div>
