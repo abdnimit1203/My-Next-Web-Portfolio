@@ -109,6 +109,7 @@ const jsonLd = {
         "https://www.linkedin.com/in/abdullah-ibne-ali",
         "https://github.com/abdnimit1203",
         "https://www.facebook.com/abd.nimit",
+        "https://www.fiverr.com/abd_nimit",
       ],
     },
   ],
