@@ -9,7 +9,8 @@ import Image from "next/image";
 export interface FieldConfig {
   name: string;
   label: string;
-  type: "text" | "textarea" | "number" | "image" | "boolean" | "list" | "tech-select";
+  type: "text" | "textarea" | "number" | "image" | "boolean" | "list" | "tech-select" | "select";
+  options?: readonly { value: string; label: string }[];
 }
 
 export const COMMON_TECH_ICONS = [
@@ -285,6 +286,19 @@ export function ResourceEditor({ resource, fields, title }: { resource: string; 
                     </span>
                   )}
                 </div>
+              ) : field.type === "select" ? (
+                <select
+                  className="rounded-xl border border-white/10 bg-slate-900/80 p-3 text-sm text-white focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 transition"
+                  value={(form[field.name] as string) ?? ""}
+                  onChange={(e) => setForm((f) => ({ ...f, [field.name]: e.target.value }))}
+                >
+                  <option value="">No category</option>
+                  {field.options?.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
               ) : field.type === "list" ? (
                 <input
                   className="rounded-xl border border-white/10 bg-slate-900/80 p-3 text-sm text-white placeholder-slate-500 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 transition"

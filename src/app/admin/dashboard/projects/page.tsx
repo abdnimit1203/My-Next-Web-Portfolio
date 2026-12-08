@@ -1,6 +1,7 @@
 "use client";
 
 import { ResourceEditor } from "@/components/admin/ResourceEditor";
+import { PROJECT_CATEGORIES } from "@/lib/projectCategories";
 
 export default function ProjectsPanel() {
   return (
@@ -10,6 +11,7 @@ export default function ProjectsPanel() {
       fields={[
         { name: "title", label: "Title", type: "text" },
         { name: "description", label: "Description", type: "textarea" },
+        { name: "category", label: "Category (filter tab on the public site)", type: "select", options: PROJECT_CATEGORIES },
         { name: "videoUrl", label: "YouTube / Demo Video URL (optional, displays first in gallery)", type: "text" },
         { name: "images", label: "Image URLs (comma-separated)", type: "list" },
         { name: "techIcons", label: "Technologies / Tech Stack Icons", type: "tech-select" },

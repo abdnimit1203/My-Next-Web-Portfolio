@@ -4,15 +4,28 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiGithub, FiExternalLink, FiMaximize2, FiKey, FiStar, FiPlay } from "react-icons/fi";
 import type { Project } from "@/lib/types";
+import { PROJECT_CATEGORIES, type ProjectCategory } from "@/lib/projectCategories";
 import { SectionHeading } from "./About";
 import { ProjectModal } from "../ProjectModal";
 
 export function Projects({ projects }: { projects: Project[] }) {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [filter, setFilter] = useState<"all" | "featured">("all");
+  const [filter, setFilter] = useState<"all" | "featured" | ProjectCategory>("all");
 
   const activeProjects = projects.filter((p) => p.active !== false);
-  const visibleProjects = filter === "featured" ? activeProjects.filter((p) => Boolean(p.featured)) : activeProjects;
+  const featuredCount = activeProjects.filter((p) => Boolean(p.featured)).length;
+  // Only show category tabs that actually have projects in them.
+  const categoryTabs = PROJECT_CATEGORIES.map((c) => ({
+    ...c,
+    count: activeProjects.filter((p) => p.category === c.value).length,
+  })).filter((c) => c.count > 0);
+
+  const visibleProjects =
+    filter === "all"
+      ? activeProjects
+      : filter === "featured"
+        ? activeProjects.filter((p) => Boolean(p.featured))
+        : activeProjects.filter((p) => p.category === filter);
 
   return (
     <section id="projects" className="relative mx-auto max-w-6xl px-6 py-24">
@@ -32,7 +45,7 @@ export function Projects({ projects }: { projects: Project[] }) {
       <SectionHeading eyebrow="My Recent Work" title="Portfolio & Case Studies" />
 
       {/* Filter Tabs with High-Tech Wireframe Styling */}
-      <div className="mt-8 flex items-center justify-center gap-3">
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <button
           onClick={() => setFilter("all")}
           className={`group flex items-center gap-2 rounded-full px-5 py-2 text-xs font-mono font-bold transition duration-150 ${
@@ -46,6 +59,23 @@ export function Projects({ projects }: { projects: Project[] }) {
           <span className="rounded-md bg-white/10 px-1.5 py-0.5 text-[0.65rem]">{activeProjects.length}</span>
         </button>
 
+        {categoryTabs.map((c) => (
+          <button
+            key={c.value}
+            onClick={() => setFilter(c.value)}
+            title={c.label}
+            className={`group flex items-center gap-2 rounded-full px-5 py-2 text-xs font-mono font-bold transition duration-150 ${
+              filter === c.value
+                ? "bg-gradient-to-r from-cyan-600 to-indigo-600 text-white shadow-[0_0_20px_rgba(6,182,212,0.35)] border border-cyan-400/40"
+                : "bg-slate-950/70 text-slate-400 border border-white/10 hover:text-white hover:border-cyan-500/30 backdrop-blur-md"
+            }`}
+          >
+            <span className={`h-1.5 w-1.5 rounded-full ${filter === c.value ? "bg-cyan-300 animate-pulse" : "bg-slate-600"}`} />
+            <span>{c.short}</span>
+            <span className="rounded-md bg-white/10 px-1.5 py-0.5 text-[0.65rem]">{c.count}</span>
+          </button>
+        ))}
+
         <button
           onClick={() => setFilter("featured")}
           className={`group flex items-center gap-2 rounded-full px-5 py-2 text-xs font-mono font-bold transition duration-150 ${
@@ -56,7 +86,7 @@ export function Projects({ projects }: { projects: Project[] }) {
         >
           <FiStar className={filter === "featured" ? "text-amber-300 fill-amber-300" : "text-amber-400/80"} />
           <span>Featured Only</span>
-          <span className="rounded-md bg-white/10 px-1.5 py-0.5 text-[0.65rem]">{activeProjects.filter((p) => Boolean(p.featured)).length}</span>
+          <span className="rounded-md bg-white/10 px-1.5 py-0.5 text-[0.65rem]">{featuredCount}</span>
         </button>
       </div>
 
