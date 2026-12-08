@@ -50,12 +50,12 @@ export function Projects({ projects, categories }: { projects: Project[]; catego
           className={`group flex items-center gap-2 rounded-full px-5 py-2 text-xs font-mono font-bold transition duration-150 ${
             filter === "all"
               ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-[0_0_20px_rgba(168,85,247,0.4)] border border-purple-400/40"
-              : "bg-slate-950/70 text-slate-400 border border-white/10 hover:text-white hover:border-purple-500/30 backdrop-blur-md"
+              : "bg-slate-900/80 text-slate-200 border border-purple-400/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_6px_18px_-8px_rgba(168,85,247,0.55)] hover:text-white hover:border-purple-300/70 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_0_18px_rgba(168,85,247,0.35)] backdrop-blur-md"
           }`}
         >
-          <span className={`h-1.5 w-1.5 rounded-full ${filter === "all" ? "bg-cyan-300 animate-pulse" : "bg-slate-600"}`} />
+          <span className={`h-1.5 w-1.5 rounded-full ${filter === "all" ? "bg-cyan-300 animate-pulse" : "bg-purple-400/70"}`} />
           <span>All Work</span>
-          <span className="rounded-md bg-white/10 px-1.5 py-0.5 text-[0.65rem]">{activeProjects.length}</span>
+          <span className="rounded-md bg-purple-500/25 px-1.5 py-0.5 text-[0.65rem] text-purple-50 ring-1 ring-purple-300/25">{activeProjects.length}</span>
         </button>
 
         {categoryTabs.map((c) => (
@@ -66,12 +66,12 @@ export function Projects({ projects, categories }: { projects: Project[]; catego
             className={`group flex items-center gap-2 rounded-full px-5 py-2 text-xs font-mono font-bold transition duration-150 ${
               filter === c.value
                 ? "bg-gradient-to-r from-cyan-600 to-indigo-600 text-white shadow-[0_0_20px_rgba(6,182,212,0.35)] border border-cyan-400/40"
-                : "bg-slate-950/70 text-slate-400 border border-white/10 hover:text-white hover:border-cyan-500/30 backdrop-blur-md"
+                : "bg-slate-900/80 text-slate-200 border border-purple-400/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_6px_18px_-8px_rgba(168,85,247,0.55)] hover:text-white hover:border-purple-300/70 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_0_18px_rgba(168,85,247,0.35)] backdrop-blur-md"
             }`}
           >
-            <span className={`h-1.5 w-1.5 rounded-full ${filter === c.value ? "bg-cyan-300 animate-pulse" : "bg-slate-600"}`} />
+            <span className={`h-1.5 w-1.5 rounded-full ${filter === c.value ? "bg-cyan-300 animate-pulse" : "bg-purple-400/70"}`} />
             <span>{c.short || c.label}</span>
-            <span className="rounded-md bg-white/10 px-1.5 py-0.5 text-[0.65rem]">{c.count}</span>
+            <span className="rounded-md bg-purple-500/25 px-1.5 py-0.5 text-[0.65rem] text-purple-50 ring-1 ring-purple-300/25">{c.count}</span>
           </button>
         ))}
 
@@ -80,12 +80,12 @@ export function Projects({ projects, categories }: { projects: Project[]; catego
           className={`group flex items-center gap-2 rounded-full px-5 py-2 text-xs font-mono font-bold transition duration-150 ${
             filter === "featured"
               ? "bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 text-white shadow-[0_0_25px_rgba(236,72,153,0.4)] border border-pink-400/40"
-              : "bg-slate-950/70 text-slate-400 border border-white/10 hover:text-white hover:border-pink-500/30 backdrop-blur-md"
+              : "bg-slate-900/80 text-slate-200 border border-purple-400/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_6px_18px_-8px_rgba(168,85,247,0.55)] hover:text-white hover:border-purple-300/70 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_0_18px_rgba(168,85,247,0.35)] backdrop-blur-md"
           }`}
         >
           <FiStar className={filter === "featured" ? "text-amber-300 fill-amber-300" : "text-amber-400/80"} />
           <span>Featured Only</span>
-          <span className="rounded-md bg-white/10 px-1.5 py-0.5 text-[0.65rem]">{featuredCount}</span>
+          <span className="rounded-md bg-purple-500/25 px-1.5 py-0.5 text-[0.65rem] text-purple-50 ring-1 ring-purple-300/25">{featuredCount}</span>
         </button>
       </div>
 

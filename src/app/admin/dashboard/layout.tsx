@@ -46,7 +46,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     <AuthGuard>
       <div className="admin-slate min-h-screen text-slate-100 flex flex-col md:flex-row">
         {/* Mobile Sticky Header Bar with Breadcrumbs */}
-        <header className="sticky top-0 z-40 flex items-center justify-between border-b border-white/10 bg-slate-950/90 px-4 py-3 backdrop-blur-xl md:hidden">
+        <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between border-b border-white/10 bg-slate-950/90 px-4 py-3 backdrop-blur-xl md:hidden">
           <div className="flex items-center gap-2 text-xs font-semibold">
             <Link href="/" className="flex items-center gap-1.5 text-white">
               {/* eslint-disable-next-html-element-suppress */}
@@ -69,11 +69,16 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </button>
         </header>
 
-        {/* Sidebar Container (Static/Sticky on Desktop) */}
+        {/* Mobile: dim the page behind the open drawer; tap to close */}
+        {mobileMenuOpen && (
+          <button aria-label="Close menu" onClick={() => setMobileMenuOpen(false)} className="fixed inset-0 z-40 bg-black/55 backdrop-blur-[2px] md:hidden" />
+        )}
+
+        {/* Sidebar: slide-in drawer on mobile, sticky column on desktop */}
         <aside
           className={`${
-            mobileMenuOpen ? "flex" : "hidden"
-          } md:flex flex-col justify-between w-full md:w-64 md:h-screen md:sticky md:top-0 admin-sidebar border-b md:border-b-0 md:border-r p-6 shrink-0 z-30 transition-all`}
+            mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
+          } fixed inset-y-0 left-0 z-50 flex w-72 shrink-0 flex-col justify-between overflow-y-auto admin-sidebar border-r p-6 transition-transform duration-200 md:sticky md:top-0 md:z-30 md:h-screen md:w-64 md:translate-x-0`}
         >
           <div className="space-y-6">
             {/* Header / Brand & Profile info */}
@@ -155,7 +160,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </aside>
 
         {/* Main Content Area */}
-        <main className="flex-1 p-4 sm:p-6 md:p-10 max-w-6xl md:h-screen md:overflow-y-auto">
+        <main className="flex-1 px-4 pb-4 pt-20 sm:px-6 sm:pb-6 md:p-10 max-w-6xl md:h-screen md:overflow-y-auto">
           {/* Desktop Top Breadcrumbs Header */}
           <div className="hidden md:flex items-center justify-between border-b border-white/10 pb-4 mb-6">
             <div className="flex items-center gap-2 text-xs font-medium text-slate-400">
