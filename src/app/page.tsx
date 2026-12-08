@@ -28,13 +28,14 @@ export default async function Home() {
       <BackgroundGlow />
       <Nav hireMeText={hero?.hireMeText ?? "Let's Talk"} hireMeUrl={hero?.hireMeUrl ?? "https://www.linkedin.com/in/abdullah-ibne-ali"} />
       <main className="relative z-10 flex-1">
+        {/* Proof first: clients want to see the work right after the intro. */}
         <Hero hero={hero} socials={socials} />
+        <Projects projects={projects} categories={categories} />
         <Services />
+        <Testimonials testimonials={testimonials} />
         <About />
         <Stats />
         <Skills skills={skills} />
-        <Projects projects={projects} categories={categories} />
-        <Testimonials testimonials={testimonials} />
         <Contact />
       </main>
       <Footer socials={socials} />

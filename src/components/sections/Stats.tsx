@@ -18,12 +18,8 @@ export function Stats() {
         {STATS.map((stat, i) => (
           <motion.div
             key={stat.label}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: i * 0.1 }}
             whileHover={{ y: -4, scale: 1.02 }}
-            className="glass-card flex items-center gap-4 rounded-2xl p-5"
+            className="reveal glass-card flex items-center gap-4 rounded-2xl p-5"
           >
             <div className="glass-button flex h-12 w-12 items-center justify-center rounded-xl text-xl text-primary">
               <stat.icon />

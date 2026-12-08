@@ -57,10 +57,7 @@ export function Contact() {
           
           {/* Left Block: Reference Design Gradient Box (lg:col-span-3) */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="lg:col-span-3 flex flex-col justify-between p-6 sm:p-8 text-white relative overflow-hidden bg-gradient-to-br from-[#d946ef] via-[#8b5cf6] to-[#3b82f6]"
+            className="reveal lg:col-span-3 flex flex-col justify-between p-6 sm:p-8 text-white relative overflow-hidden bg-gradient-to-br from-[#d946ef] via-[#8b5cf6] to-[#3b82f6]"
           >
             <div className="space-y-5 relative z-10">
               {/* Circular Badge Icon from Reference */}

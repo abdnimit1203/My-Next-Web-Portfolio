@@ -16,12 +16,8 @@ export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) 
         {testimonials.map((t, i) => (
           <motion.blockquote
             key={t._id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: (i % 3) * 0.1 }}
             whileHover={{ y: -6 }}
-            className="glass-card rounded-3xl p-6"
+            className="reveal glass-card rounded-3xl p-6"
           >
             <p className="text-sm text-muted">&ldquo;{t.quote}&rdquo;</p>
             <footer className="mt-4 flex items-center gap-3">

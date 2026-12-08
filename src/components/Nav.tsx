@@ -7,10 +7,10 @@ import { onModalOpenChange } from "@/lib/modalBus";
 
 const NAV_ITEMS = [
   { href: "#hero", id: "hero", label: "Home", icon: FiHome },
+  { href: "#projects", id: "projects", label: "Projects", icon: FiFolder },
   { href: "#services", id: "services", label: "Services", icon: FiGrid },
   { href: "#about", id: "about", label: "About", icon: FiUser },
   { href: "#skills", id: "skills", label: "Skills", icon: FiCode },
-  { href: "#projects", id: "projects", label: "Projects", icon: FiFolder },
   { href: "#contact", id: "contact", label: "Contact", icon: FiMail },
 ];
 

@@ -153,6 +153,24 @@ body {
   .hero-enter, .hero-enter-right { animation: none; }
 }
 
+/* Scroll reveal without JavaScript: content is in the HTML and visible from
+   the start; browsers with scroll-driven animations fade it up as it enters
+   the viewport, others simply show it. Uses `translate` (not `transform`) so
+   framer-motion hover lifts on the same element keep working. */
+@keyframes reveal-up {
+  from { opacity: 0; translate: 0 28px; }
+  to { opacity: 1; translate: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
 /* Old Project Hover Image Scroll Effect */
 .screen-scroll-container {
   width: 100%;
@@ -185,19 +203,28 @@ body {
   transition: transform var(--shot-t, 10s) linear;
 }
 
-/* Custom Scrollbar */
+/* Custom Scrollbar: thin, in the site's purple → indigo → cyan accent */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #090d16;
+  background: #070b14;
 }
 ::-webkit-scrollbar-thumb {
-  background: #26334d;
-  border-radius: 4px;
+  background: linear-gradient(180deg, #c084fc 0%, #818cf8 50%, #22d3ee 100%);
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3b82f6;
+  background: linear-gradient(180deg, #d8b4fe 0%, #a5b4fc 50%, #67e8f9 100%);
+}
+/* Firefox has no gradient thumbs; a solid accent is the closest. Scoped to
+   Firefox because scrollbar-color would switch off the gradient in Chrome. */
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #a78bfa #070b14;
+  }
 }
 
 /* Pulsing Gradient Ring */

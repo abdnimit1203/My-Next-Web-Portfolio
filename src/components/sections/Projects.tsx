@@ -1,11 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiGithub, FiExternalLink, FiMaximize2, FiKey, FiStar, FiPlay } from "react-icons/fi";
 import type { Project, Category } from "@/lib/types";
 import { SectionHeading } from "./About";
-import { ProjectModal } from "../ProjectModal";
+
+// The modal (image viewer, video, gallery) is only needed after a click, so
+// keep it out of the first JavaScript the page has to load.
+const ProjectModal = dynamic(() => import("../ProjectModal").then((m) => m.ProjectModal), { ssr: false });
 
 export function Projects({ projects, categories }: { projects: Project[]; categories: Category[] }) {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -90,7 +94,9 @@ export function Projects({ projects, categories }: { projects: Project[]; catego
       </div>
 
       <motion.div layout className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
+        {/* initial={false}: cards render visible in the HTML; the fade only
+            plays when switching filter tabs, not on page load. */}
+        <AnimatePresence mode="popLayout" initial={false}>
           {visibleProjects.map((project, i) => {
             const mainImage = project.images && project.images[0] ? project.images[0] : "";
             const projectIndex = String(i + 1).padStart(2, "0");
@@ -267,10 +273,12 @@ export function Projects({ projects, categories }: { projects: Project[]; catego
       </motion.div>
 
       {/* Interactive Project Modal */}
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
+      {selectedProject && (
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      )}
     </section>
   );
 }

@@ -69,11 +69,7 @@ export function About() {
       <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-start">
         {/* About Bio Card */}
         <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="lg:col-span-6 glass-card space-y-4 rounded-3xl p-8 text-slate-300 border border-white/10 shadow-xl"
+          className="reveal lg:col-span-6 glass-card space-y-4 rounded-3xl p-8 text-slate-300 border border-white/10 shadow-xl"
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-950/40 px-3.5 py-1 text-xs font-semibold text-purple-300 mb-2">
             <FiAward className="text-purple-400" />
@@ -98,11 +94,7 @@ export function About() {
 
         {/* Work Experience Timeline */}
         <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="lg:col-span-6 glass-card rounded-3xl border border-white/10 p-8 shadow-xl relative"
+          className="reveal lg:col-span-6 glass-card rounded-3xl border border-white/10 p-8 shadow-xl relative"
         >
           <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
             <div className="flex items-center gap-3">
@@ -163,11 +155,7 @@ export function About() {
 
       {/* Certifications & Training: highlighted band, not a nav section */}
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="mt-10 rounded-3xl bg-gradient-to-r from-purple-500/50 via-blue-500/40 to-cyan-400/50 p-px shadow-[0_0_30px_rgba(168,85,247,0.15)]"
+        className="reveal mt-10 rounded-3xl bg-gradient-to-r from-purple-500/50 via-blue-500/40 to-cyan-400/50 p-px shadow-[0_0_30px_rgba(168,85,247,0.15)]"
       >
         <div className="rounded-3xl bg-slate-950/95 p-5 sm:p-6">
           <p className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-purple-300">
@@ -206,11 +194,7 @@ export function About() {
 export function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-      className="text-center"
+      className="reveal text-center"
     >
       <p className="text-xs font-bold uppercase tracking-widest text-purple-400">{eyebrow}</p>
       <h2 className="mt-2 font-display text-3xl font-bold text-white tracking-tight">{title}</h2>

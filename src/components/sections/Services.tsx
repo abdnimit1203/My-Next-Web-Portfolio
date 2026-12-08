@@ -104,11 +104,7 @@ export function Services() {
 
       {/* Classytic Partnership Banner - Highlighted Cybernetic Design */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="relative mt-8 mb-14 overflow-hidden rounded-3xl border border-purple-500/50 bg-gradient-to-r from-purple-950/80 via-slate-950/90 to-indigo-950/80 p-6 sm:p-8 shadow-[0_0_50px_rgba(168,85,247,0.22)] backdrop-blur-2xl"
+        className="reveal relative mt-8 mb-14 overflow-hidden rounded-3xl border border-purple-500/50 bg-gradient-to-r from-purple-950/80 via-slate-950/90 to-indigo-950/80 p-6 sm:p-8 shadow-[0_0_50px_rgba(168,85,247,0.22)] backdrop-blur-2xl"
       >
         {/* Wireframe background pattern inside banner */}
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(168,85,247,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(168,85,247,0.08)_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_60%,transparent_100%)]" />
@@ -201,12 +197,8 @@ export function Services() {
           return (
             <motion.div
               key={service.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
               whileHover={{ y: -8 }}
-              className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-slate-950/75 p-6 backdrop-blur-xl transition duration-300 shadow-xl ${service.accentGlow} hover:shadow-2xl hover:shadow-purple-950/40`}
+              className={`reveal group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-slate-950/75 p-6 backdrop-blur-xl transition duration-300 shadow-xl ${service.accentGlow} hover:shadow-2xl hover:shadow-purple-950/40`}
             >
               {/* Subtle inner wireframe blueprint grid */}
               <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:16px_16px] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_50%,#000_50%,transparent_100%)] opacity-70" />

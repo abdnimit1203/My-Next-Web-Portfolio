@@ -86,18 +86,27 @@ export function Hero({ hero, socials }: { hero: HeroContent | null; socials: Soc
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Follow Me:</span>
           <div className="flex gap-4 text-xl text-purple-400">
             {socials.map((social, i) => (
-              <motion.a
+              <a
                 key={social._id}
                 style={{ animationDelay: `${0.65 + i * 0.08}s` }}
-                whileHover={{ scale: 1.25, color: "#38bdf8" }}
                 href={social.url}
                 target="_blank"
                 rel="noreferrer"
                 aria-label={social.platform}
-                className="hero-enter transition-colors duration-200"
+                className="hero-enter group relative block"
               >
-                <SocialIcon iconKey={social.iconKey} />
-              </motion.a>
+                <span className="block transition duration-200 group-hover:scale-125 group-hover:text-sky-400 group-focus-visible:scale-125 group-focus-visible:text-sky-400">
+                  <SocialIcon iconKey={social.iconKey} />
+                </span>
+                {/* Small name tooltip above the icon */}
+                <span
+                  role="tooltip"
+                  className="pointer-events-none absolute bottom-full left-1/2 mb-2.5 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-md border border-purple-400/40 bg-slate-950/95 px-2 py-1 text-[0.7rem] font-semibold text-white opacity-0 shadow-lg shadow-purple-950/40 transition duration-150 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+                >
+                  {social.platform}
+                  <span className="absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-slate-950/95" />
+                </span>
+              </a>
             ))}
           </div>
         </div>
